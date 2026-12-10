@@ -51,7 +51,7 @@
     background: var(--blue); color: var(--white);
     display: grid; place-items: center; font-weight: 600; font-size: 14px; text-decoration: none;
   }
-  .nav { display: flex; gap: 18px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav { display: flex; gap: clamp(12px, 1vw, 18px); flex: 1; overflow-x: auto; scrollbar-width: none; }
   .nav a { font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--mid); transition: color .15s; }
   .nav a:hover { color: var(--black); }
   .nav a.active { color: var(--blue); }
@@ -178,7 +178,7 @@
 
   /* График кривой */
   .chart-card { padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); }
-  .chart-card svg { width: 100%; max-height: 295px; height: auto; display: block; }
+  .chart-card svg { width: 100%; height: auto; display: block; }
 
   /* Гант */
   .gantt { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); margin: 10px 0; overflow-x: auto; }
@@ -215,6 +215,21 @@
   .pager button:disabled { opacity: .35; cursor: default; }
   .pager span { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
 
+  /* Переключатель «Лендинг / Презентация» */
+  .mode { display: flex; flex: none; background: var(--grey); border-radius: 999px; padding: 3px; }
+  .mode button {
+    border: 0; background: transparent; color: var(--mid); cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+    transition: background .15s, color .15s;
+  }
+  .mode button:focus:not(:focus-visible) { outline: none; }
+  .mode button.on { background: var(--white); color: var(--black); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  /* Режим презентации: виден один слайд, листаем стрелками */
+  body.present { overflow: hidden; }
+  body.present section { display: none; }
+  body.present section.current { display: flex; }
+
 
   /* Точечная плотность для самых насыщенных слайдов, чтобы на ноутбуке zoom ≈ 1.0 */
   #metrics .card { padding: 10px 14px; gap: 5px; }
@@ -223,15 +238,6 @@
   #metrics thead th { padding: 6px 12px; }
   #metrics .subtitle { margin-bottom: 10px; }
   #metrics .note { margin-top: 6px; }
-
-  #curve .chart-card { padding: 10px 14px; }
-  #curve .chart-card svg { max-height: 255px; }
-  #curve .card { padding: 11px 14px; gap: 5px; }
-  #curve .subtitle { margin-bottom: 10px; }
-
-  #ml .card { padding: 11px 14px; gap: 5px; }
-  #ml .inner-box { padding: 7px 10px; }
-  #ml .subtitle { margin-bottom: 10px; }
 
   #roadmap .card { padding: 10px 14px; gap: 5px; }
   #roadmap .gantt { padding: 10px 14px; margin: 8px 0; }
@@ -244,7 +250,7 @@
   @media (max-width: 1023px) {
     section { padding: calc(var(--header) + 28px) var(--side) 40px; }
     .grid-2, .grid-3, .grid-4, .grid-5, .split-65-35, .split-60-40 { grid-template-columns: 1fr; }
-    .pager { display: none; }
+    .pager, .mode { display: none; }
   }
 </style>
 </head>
@@ -264,6 +270,7 @@
     <a href="#roadmap">Команда и план</a>
   </nav>
   <div class="pager" aria-label="Навигация по слайдам"><button id="prevSlide" aria-label="Предыдущий экран">↑</button><span id="slideCounter">01 / 10</span><button id="nextSlide" aria-label="Следующий экран">↓</button></div>
+  <div class="mode" role="group" aria-label="Режим просмотра"><button data-mode="landing" class="on">Лендинг</button><button data-mode="present">Презентация</button></div>
   <div class="author">Кирилл Шляхов</div>
 </header>
 
@@ -1034,10 +1041,42 @@
     nextBtn.disabled = activeIdx === sections.length - 1;
   }
 
+  const isPresent = () => document.body.classList.contains('present');
+
   function goTo(idx) {
     const target = Math.max(0, Math.min(sections.length - 1, idx));
+    if (isPresent()) {
+      sections.forEach((s, i) => s.classList.toggle('current', i === target));
+      window.scrollTo(0, 0);
+      fitSlides([sections[target]]);
+      setActive(target);
+      history.replaceState(null, '', '#' + sections[target].id);
+      return;
+    }
     sections[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  const modeBtns = document.querySelectorAll('.mode button');
+  function setMode(mode) {
+    const idx = activeIdx;
+    document.body.classList.toggle('present', mode === 'present');
+    modeBtns.forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    try { localStorage.setItem('mode', mode); } catch (e) {}
+    if (mode === 'present') { goTo(idx); return; }
+    sections.forEach(s => s.classList.remove('current'));
+    fitSlides();
+    sections[idx].scrollIntoView({ block: 'start' });
+    setActive(idx);
+  }
+  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  links.forEach(l => l.addEventListener('click', e => {
+    if (!isPresent()) return;
+    e.preventDefault();
+    goTo(sections.findIndex(s => '#' + s.id === l.hash));
+  }));
+  document.querySelector('.logo').addEventListener('click', e => { if (isPresent()) { e.preventDefault(); goTo(0); } });
+  document.querySelector('.hero .scroll').addEventListener('click', e => { if (isPresent()) { e.preventDefault(); goTo(1); } });
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -1051,24 +1090,31 @@
 
   document.addEventListener('keydown', e => {
     if (window.innerWidth < 1024) return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+    const next = ['ArrowDown', 'PageDown', 'ArrowRight'].concat(isPresent() ? [' '] : []);
+    if (next.includes(e.key)) {
       e.preventDefault(); goTo(activeIdx + 1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
       e.preventDefault(); goTo(activeIdx - 1);
+    } else if (isPresent() && e.key === 'Home') {
+      e.preventDefault(); goTo(0);
+    } else if (isPresent() && e.key === 'End') {
+      e.preventDefault(); goTo(sections.length - 1);
+    } else if (isPresent() && e.key === 'Escape') {
+      setMode('landing');
     }
   });
 
   // Подгонка: слайд масштабируется так, чтобы заполнить экран по высоте, но не вылезти за него.
   // Видимая ширина колонки не меняется: при масштабе s ширина вёрстки = ширина / s.
-  function fitSlides() {
+  function fitSlides(list = sections) {
     const isDesktop = window.innerWidth >= 1024;
     const headerH = document.querySelector('.header').offsetHeight || 58;
-    sections.forEach(sec => {
+    list.forEach(sec => {
       const inner = sec.querySelector('.slide-inner');
       if (!inner) return;
       inner.style.zoom = '';
       inner.style.width = '';
-      if (!isDesktop) return;
+      if (!isDesktop || !sec.clientWidth) return;
       const cs = getComputedStyle(sec);
       const availW = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const availH = window.innerHeight - headerH - 56;
@@ -1084,11 +1130,18 @@
     });
   }
 
-  window.addEventListener('resize', fitSlides);
-  window.addEventListener('load', fitSlides);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
+  window.addEventListener('resize', () => fitSlides());
+  window.addEventListener('load', () => fitSlides());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSlides());
   fitSlides();
   setActive(0);
+  let savedMode = 'landing';
+  try { savedMode = localStorage.getItem('mode') || 'landing'; } catch (e) {}
+  if (savedMode === 'present' && window.innerWidth >= 1024) {
+    const start = sections.findIndex(s => '#' + s.id === location.hash);
+    activeIdx = Math.max(0, start);
+    setMode('present');
+  }
 </script>
 </body>
 </html>
