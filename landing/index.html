@@ -51,7 +51,7 @@
     background: var(--blue); color: var(--white);
     display: grid; place-items: center; font-weight: 600; font-size: 14px; text-decoration: none;
   }
-  .nav { display: flex; gap: clamp(12px, 1vw, 18px); flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav { display: flex; gap: clamp(12px, 1vw, 15px); flex: 1; overflow-x: auto; scrollbar-width: none; }
   .nav a { font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--mid); transition: color .15s; }
   .nav a:hover { color: var(--black); }
   .nav a.active { color: var(--blue); }
@@ -215,6 +215,19 @@
   .pager button:disabled { opacity: .35; cursor: default; }
   .pager span { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
 
+  /* Тот же пейджер справа, вертикальный: только когда справа есть свободное поле */
+  .side-pager { display: none; }
+  @media (min-width: 1440px) {
+    .side-pager {
+      display: flex; position: fixed; z-index: 15; top: calc(50% + var(--header) / 2); transform: translateY(-50%);
+      right: max(16px, calc((100% - var(--content)) / 4 - 22px));
+      flex-direction: column; padding: 6px 3px; gap: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    .side-pager button { width: 28px; height: 28px; }
+    .side-pager span { min-width: 0; font-size: 11px; line-height: 1.15; display: flex; flex-direction: column; align-items: center; }
+  }
+
   /* Переключатель «Лендинг / Презентация» */
   .mode { display: flex; flex: none; background: var(--grey); border-radius: 999px; padding: 3px; }
   .mode button {
@@ -273,6 +286,8 @@
   <div class="mode" role="group" aria-label="Режим просмотра"><button data-mode="landing" class="on">Лендинг</button><button data-mode="present">Презентация</button></div>
   <div class="author">Кирилл Шляхов</div>
 </header>
+
+<div class="pager side-pager" aria-label="Навигация по слайдам"><button id="prevSlideSide" aria-label="Предыдущий экран">↑</button><span id="slideCounterSide"></span><button id="nextSlideSide" aria-label="Следующий экран">↓</button></div>
 
 <!-- 00 · ТИТУЛ -->
 <section class="hero" id="title">
@@ -1030,15 +1045,20 @@
   const counter = document.getElementById('slideCounter');
   const prevBtn = document.getElementById('prevSlide');
   const nextBtn = document.getElementById('nextSlide');
+  const sideCounter = document.getElementById('slideCounterSide');
+  const prevSide = document.getElementById('prevSlideSide');
+  const nextSide = document.getElementById('nextSlideSide');
   let activeIdx = 0;
 
   function setActive(idx) {
     activeIdx = Math.max(0, Math.min(sections.length - 1, idx));
     const id = sections[activeIdx].id;
     links.forEach(l => l.classList.toggle('active', l.hash === '#' + id));
-    counter.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(sections.length).padStart(2, '0');
-    prevBtn.disabled = activeIdx === 0;
-    nextBtn.disabled = activeIdx === sections.length - 1;
+    const cur = String(activeIdx + 1).padStart(2, '0'), total = String(sections.length).padStart(2, '0');
+    counter.textContent = cur + ' / ' + total;
+    sideCounter.innerHTML = cur + '<span style="opacity:.5">' + total + '</span>';
+    [prevBtn, prevSide].forEach(b => b.disabled = activeIdx === 0);
+    [nextBtn, nextSide].forEach(b => b.disabled = activeIdx === sections.length - 1);
   }
 
   const isPresent = () => document.body.classList.contains('present');
@@ -1087,6 +1107,8 @@
 
   prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
   nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+  prevSide.addEventListener('click', () => goTo(activeIdx - 1));
+  nextSide.addEventListener('click', () => goTo(activeIdx + 1));
 
   document.addEventListener('keydown', e => {
     if (window.innerWidth < 1024) return;
