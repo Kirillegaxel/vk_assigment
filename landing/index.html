@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как удержать авторов со 100–3 000 подписчиков · Кирилл Шляхов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0077FF;
+    --dark-blue: #005EFF;
+    --mint: #7CEDF8;
+    --grey: #F5F5F5;
+    --line: #D9DBE0;
+    --mid: #6D7885;
+    --light: #99A2AD;
+    --black: #000000;
+    --white: #FFFFFF;
+    --pad: clamp(24px, 5vw, 96px);
+    --header: 80px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+  body {
+    font-family: "VK Sans Display", "VK Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
+
+  /* Шапка */
+  .header {
+    position: fixed; inset: 0 0 auto 0; height: var(--header); z-index: 20;
+    display: flex; align-items: center; gap: 36px;
+    padding: 0 var(--pad);
+    background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    background: var(--blue); color: var(--white);
+    display: grid; place-items: center; font-weight: 600; font-size: 16px; text-decoration: none;
+  }
+  .nav { display: flex; gap: 22px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav a { font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--mid); transition: color .15s; }
+  .nav a:hover { color: var(--black); }
+  .nav a.active { color: var(--blue); }
+  .author { font-size: 16px; font-weight: 500; white-space: nowrap; }
+
+  /* Секции */
+  section { padding: 88px var(--pad) 96px; border-bottom: 1px solid var(--line); position: relative; }
+  section:last-of-type { border-bottom: 0; }
+  .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .kicker { color: var(--blue); font-size: 20px; font-weight: 500; }
+  .title { font-size: clamp(38px, 4.8vw, 76px); max-width: 1560px; margin-bottom: 16px; }
+  .subtitle { color: var(--mid); font-size: clamp(18px, 1.5vw, 24px); margin-bottom: 40px; max-width: 1480px; }
+  .note { color: var(--light); font-size: 14px; margin-top: 16px; }
+  .note-blue { color: var(--blue); font-size: 15px; font-weight: 500; margin-top: 20px; }
+  .sec-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 36px; flex-wrap: wrap; }
+
+  .pill {
+    display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; white-space: nowrap; line-height: 1.2;
+  }
+  .pill-blue { background: var(--blue); color: var(--white); }
+  .pill-dark { background: var(--dark-blue); color: var(--mint); }
+  .pill-mint { background: var(--mint); color: var(--black); }
+  .pill-grey { background: var(--grey); color: var(--mid); }
+  .pill-white { background: var(--white); color: var(--blue); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    height: 52px; padding: 0 26px; border-radius: 999px; border: 0;
+    background: var(--blue); color: var(--white);
+    font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; margin-left: auto;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--dark-blue); }
+  .btn-white { background: var(--white); color: var(--blue); margin-left: 0; }
+  .btn-white:hover { background: var(--grey); }
+
+  /* Титул */
+  .hero {
+    min-height: calc(100vh - 0px); padding-top: calc(var(--header) + 64px);
+    background: var(--blue); color: var(--white); border-bottom: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .hero .kicker { color: var(--mint); font-size: 20px; margin-bottom: 36px; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(48px, 6.2vw, 104px); max-width: 1200px; position: relative; z-index: 1; }
+  .hero .lead { font-size: clamp(22px, 2.2vw, 34px); max-width: 980px; margin-top: 40px; opacity: .95; position: relative; z-index: 1; }
+  .hero .byline { color: var(--mint); font-size: 22px; margin-top: 36px; position: relative; z-index: 1; }
+  .hero .bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 64px; position: relative; z-index: 1; }
+  .hero .scroll { font-size: 18px; font-weight: 500; text-decoration: none; opacity: .9; }
+  .glyph {
+    position: absolute; right: 4vw; top: 120px;
+    font-size: clamp(500px, 52vw, 960px); line-height: .85; font-weight: 600; color: var(--dark-blue);
+    pointer-events: none; user-select: none;
+  }
+
+  /* Таблицы */
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  thead th {
+    background: var(--grey); color: var(--mid); font-size: 14px; font-weight: 500;
+    text-align: left; padding: 14px 20px;
+  }
+  thead th:first-child { border-radius: 12px 0 0 12px; }
+  thead th:last-child { border-radius: 0 12px 12px 0; }
+  tbody td { padding: 18px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr.row-accent td { background: #F2F8FF; }
+  tr.row-total td { background: var(--grey); border-bottom: 0; font-weight: 500; }
+  tr.row-total td:first-child { border-radius: 12px 0 0 12px; }
+  tr.row-total td:last-child { border-radius: 0 12px 12px 0; }
+  .t-bold { font-weight: 500; color: var(--black); font-size: 17px; }
+  .t-mid { color: var(--mid); font-size: 15px; }
+  .t-blue { color: var(--blue); font-weight: 600; font-size: 18px; }
+
+  /* Сетки и карточки */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+  .split-65-35 { display: grid; grid-template-columns: 1.85fr 1fr; gap: 28px; align-items: start; }
+  .split-60-40 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+
+  .card { padding: 26px; border-radius: 20px; background: var(--grey); display: flex; flex-direction: column; gap: 12px; }
+  .card-white { background: var(--white); border: 1px solid var(--line); }
+  .card-blue { background: var(--blue); color: var(--white); }
+  .card-blue-border { background: var(--grey); border: 2px solid var(--blue); }
+  .card h3 { font-size: 22px; line-height: 1.2; }
+  .card p, .card li { font-size: 15px; }
+  .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .card-sub { color: var(--mid); font-size: 14px; }
+  .card-blue .card-sub { color: rgba(255,255,255,.88); }
+  .big-num { font-size: 34px; font-weight: 500; line-height: 1.1; color: var(--blue); }
+  .card-blue .big-num { color: var(--mint); }
+  .card-white .big-num { color: var(--black); }
+
+  .inner-box { padding: 16px; border-radius: 12px; background: var(--white); display: flex; flex-direction: column; gap: 6px; }
+  .card-white .inner-box { background: var(--grey); }
+  .card-blue .inner-box { background: var(--dark-blue); color: var(--mint); }
+
+  /* Петля гипотезы */
+  .loop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+  .loop-box { padding: 20px 24px; border-radius: 16px; background: var(--grey); font-size: 18px; font-weight: 500; }
+  .loop-box.accent { background: var(--blue); color: var(--white); }
+  .loop-arr { font-size: 22px; color: var(--mid); }
+
+  /* Сценарии */
+  .sc-head { display: flex; align-items: center; gap: 12px; }
+  .sc-num { width: 32px; height: 32px; border-radius: 999px; background: var(--blue); color: var(--white); display: grid; place-items: center; font-weight: 500; flex: none; }
+  .card-white .sc-num { background: var(--grey); color: var(--mid); }
+  .sc-label { font-size: 13px; color: var(--mid); margin-bottom: 2px; }
+  .sc-val { font-size: 15px; color: var(--black); }
+
+  /* Формула */
+  .formula { font-size: clamp(22px, 2.2vw, 32px); font-weight: 500; letter-spacing: 0.01em; margin: 6px 0; }
+
+  /* График кривой */
+  .chart-card { padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); }
+  .chart-card svg { width: 100%; height: auto; display: block; }
+
+  /* Гант */
+  .gantt { padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); margin: 24px 0; overflow-x: auto; }
+  .gantt-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .gantt-legend { display: flex; gap: 18px; font-size: 13px; color: var(--mid); }
+  .gantt-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .gantt-grid { min-width: 1120px; display: grid; grid-template-columns: 320px repeat(24, 1fr); gap: 8px 3px; align-items: center; }
+  .g-wk { font-size: 11px; color: var(--mid); text-align: center; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .g-lbl { padding: 8px 12px 8px 0; border-bottom: 1px solid #F0F1F4; }
+  .g-lbl strong { display: block; font-size: 14px; font-weight: 500; }
+  .g-lbl small { font-size: 12px; color: var(--mid); }
+  .g-bar {
+    height: 30px; border-radius: 7px; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .g-dev { background: #111111; color: var(--white); }
+  .g-ab { background: var(--mint); color: var(--black); }
+  .g-prod { background: var(--blue); color: var(--white); }
+
+  /* Шторка тезисов */
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; }
+  .drawer {
+    position: fixed; inset: 0 0 0 auto; width: min(620px, 94vw); background: var(--white); z-index: 40;
+    transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0,0,0,.12);
+  }
+  body.drawer-open .backdrop { opacity: 1; pointer-events: auto; }
+  body.drawer-open .drawer { transform: translateX(0); }
+  .drawer-body { padding: 32px; overflow-y: auto; flex: 1; }
+  .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .drawer-label { color: var(--blue); font-size: 14px; font-weight: 500; }
+  .close { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 22px; cursor: pointer; }
+  .thesis { display: none; }
+  .thesis.active { display: block; }
+  .thesis h2 { font-size: 32px; margin-bottom: 20px; }
+  .thesis h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--mid); margin: 20px 0 8px; }
+  .thesis p, .thesis li { font-size: 15px; line-height: 1.5; }
+  .thesis ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .drawer-nav { display: flex; justify-content: space-between; padding: 16px 32px; border-top: 1px solid var(--line); }
+  .drawer-nav button { border: 1px solid var(--line); background: var(--white); padding: 10px 18px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
+  .drawer-nav button:disabled { opacity: .35; cursor: default; }
+
+  @media (max-width: 1100px) {
+    .grid-2, .grid-3, .grid-4, .grid-5, .split-65-35, .split-60-40 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#title">VK</a>
+  <nav class="nav">
+    <a href="#frame" class="active">Рамка</a>
+    <a href="#hypothesis">Гипотеза</a>
+    <a href="#scenarios">Сценарии</a>
+    <a href="#metrics">Метрики</a>
+    <a href="#curve">Кривая и цель</a>
+    <a href="#solution">Решение</a>
+    <a href="#ml">ML-модели</a>
+    <a href="#experiment">Эксперимент</a>
+    <a href="#roadmap">Команда и план</a>
+  </nav>
+  <div class="author">Кирилл Шляхов</div>
+</header>
+
+<!-- 00 · ТИТУЛ -->
+<section class="hero" id="title">
+  <div class="glyph" aria-hidden="true">V</div>
+  <div class="kicker">Тестовое задание 1 · Старший менеджер продукта ВКонтакте</div>
+  <h1>Как удержать авторов со 100–3 000 подписчиков</h1>
+  <p class="lead">Система метрик, ML-модели, план экспериментов и roadmap для роста retention авторов постов и клипов</p>
+  <div class="byline">Кирилл Шляхов · декабрь 2026</div>
+  <div class="bottom">
+    <button class="btn btn-white" data-thesis="title">Как читать →</button>
+    <a class="scroll" href="#frame">Листайте вниз ↓</a>
+  </div>
+</section>
+
+<!-- 01 · РАМКА -->
+<section id="frame">
+  <div class="sec-top">
+    <div class="kicker">01 &nbsp;Рамка</div>
+  </div>
+  <h2 class="title">Рамка задачи и допущения</h2>
+  <p class="subtitle">Без точного определения retention цель «+20 п.п.» нельзя проверить</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Параметр</th>
+          <th style="width:34%">Принимаем</th>
+          <th style="width:34%">Почему</th>
+          <th style="width:14%">Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="t-bold">Цель</td>
+          <td>ML-программа: +10–15 п.п. на r₁ (до +20 с каб.) + сц. 2–3 → общий R ≈ +5,3 п.п.</td>
+          <td class="t-mid">Один ML-рычаг даёт +3–7% отн.; для +20 п.п. по базе нужен рост сц. 1–3 с 41% до 85,6% — выносим цель на ревью (экран 05)</td>
+          <td><span class="pill pill-blue">Наше решение</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Охват</td>
+          <td>Посты и клипы. Главная лента и лента клипов</td>
+          <td class="t-mid">Посты — граф друзей/подписчиков + мягкий uplift; клипы — cold-start exploration (90%+ показов не подписчикам)</td>
+          <td><span class="pill pill-mint">Подтвердила команда</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Что значит «вернулся»</td>
+          <td>Автор опубликовал новый оригинальный пост или клип в окне. Репосты не считаются</td>
+          <td class="t-mid">Ценность для дистрибуции создаёт новый контент. Вход в приложение её не создаёт</td>
+          <td><span class="pill pill-blue">Наше решение</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Окно retention</td>
+          <td>28 дней от точки входа автора (≥1 ориг. публикация в отдельный день)</td>
+          <td class="t-mid">Малые авторы постят раз в 10–14 дней: 7 дней ложно списывают живых в отток, а 3 мес. слишком медленно для A/B. 28 дней покрывают ~85–90% перерывов (калибруем на Фазе 0)</td>
+          <td><span class="pill pill-blue">Наше решение</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Сегмент и «новичок»</td>
+          <td>Открытые профили и сообщества со 100–3 000 подписчиков</td>
+          <td class="t-mid">Личный профиль с друзьями получает только доставку своим; буст на незнакомцев — лишь для публичных страниц и открытых рекомендаций</td>
+          <td><span class="pill pill-mint">Проверено в продукте</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Четыре сценария</td>
+          <td>1 — новичок, 2 — вернувшийся (4+ нед.), 3 — регулярный с риском, 4 — стабильный (сдерживаем)</td>
+          <td class="t-mid">Причины ухода разные — значит, разные метрики и веса в ML-модели</td>
+          <td><span class="pill pill-grey">Гипотеза</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Когорта</td>
+          <td>Фиксируем авторов на старте периода</td>
+          <td class="t-mid">Автор, выросший выше 3 000 подписчиков, — успех, а не отток</td>
+          <td><span class="pill pill-grey">Допущение</span></td>
+        </tr>
+        <tr>
+          <td class="t-bold">Данные</td>
+          <td>Реальных значений нет. Цифры условные</td>
+          <td class="t-mid">Команда VK подтвердила: важна логика допущений, а не точность цифр</td>
+          <td><span class="pill pill-mint">Подтвердила команда</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="frame">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 02 · ГИПОТЕЗА -->
+<section id="hypothesis">
+  <div class="sec-top">
+    <div class="kicker">02 &nbsp;Гипотеза</div>
+  </div>
+  <h2 class="title">Отклик удерживает автора</h2>
+  <p class="subtitle">Автор видит просмотры, реакции и новых подписчиков — это удерживает его в ритме публикаций. Связь доказана рандомизированными тестами на рынке.</p>
+
+  <div class="loop">
+    <div class="loop-box accent">Публикация</div>
+    <span class="loop-arr">→</span>
+    <div class="loop-box">Показы в ленте</div>
+    <span class="loop-arr">→</span>
+    <div class="loop-box">Отклик: реакции, подписки</div>
+    <span class="loop-arr">→</span>
+    <div class="loop-box">Мотивация автора</div>
+    <span class="loop-arr">→</span>
+    <div class="loop-box accent">Новая публикация</div>
+  </div>
+
+  <div class="split-65-35">
+    <div>
+      <h3 style="font-size:20px; margin-bottom:16px;">Эксперименты: доказана причинная связь</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="big-num">+5,87% новых видео</div>
+          <div class="card-sub">Азиатские платформы коротких видео · Hu и др., ICIS 2024</div>
+          <p><strong>Что сделали:</strong> в рандомизированном тесте на 960 тыс. малых авторов алгоритмически добавили стартовые показы их роликам.<br><strong>Что получили:</strong> авторы выложили на 5,87% больше видео и на 2,89% чаще возвращались к публикации. Качество контента не упало.</p>
+        </div>
+        <div class="card">
+          <div class="big-num">+7,1% публикующих авторов</div>
+          <div class="card-sub">Snap · 8-месячный эксперимент с exploration, 2026</div>
+          <p><strong>Что сделали:</strong> сравнили ленту со стартовым exploration (гарантированные показы новым видео) против минимального уровня.<br><strong>Что получили:</strong> доля авторов с ≥1 публикацией выросла на 7,1%, число видео на автора — на 8,55%. Перераспределение бюджета шире дало +0,77% авторов без ущерба зрителям.</p>
+        </div>
+        <div class="card">
+          <div class="big-num">+5,26% удержанных авторов</div>
+          <div class="card-sub">LinkedIn · Feedback Shaping, KDD 2019 и блог 2018</div>
+          <p><strong>Что сделали:</strong> добавили в ранжирование «ценность реакции для автора» (перераспределив ~8% отклика от топ-0,1% к малым авторам).<br><strong>Что получили:</strong> вернувшихся авторов стало на 5–5,26% больше (Retained Creators), метрики зрителей не просели.</p>
+        </div>
+        <div class="card">
+          <div class="big-num">+0,7% постов на +10% отклика</div>
+          <div class="card-sub">Facebook · полевой эксперимент, PNAS 2016</div>
+          <p><strong>Что сделали:</strong> случайно меняли интерфейс у друзей автора, чтобы они чаще ставили лайки и комменты.<br><strong>Что получили:</strong> каждые +10% отклика причинно дали +0,7% новых постов. Главное: по логам эффект казался 0,45, а в тесте 0,05 (завышение в 9 раз).</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <h3 style="font-size:20px;">Наблюдения и контекст VK</h3>
+      <div class="card card-white">
+        <div class="big-num">40% авторов</div>
+        <div class="card-sub">Instagram · пробные ролики (Trial Reels), 2025 · корреляция</div>
+        <p class="t-mid">Стали публиковать чаще после запуска пробных показов на не подписчиков. Анализ «до/после» без контроля — нельзя считать чистой причиной.</p>
+      </div>
+      <div class="card card-white">
+        <div class="big-num">на 17% чаще</div>
+        <div class="card-sub">LinkedIn · анализ логов, 2018 · корреляция</div>
+        <p class="t-mid">Публикуют на следующей неделе авторы с 10+ лайками по сравнению с нулём отклика. Смешивает причину и качество автора.</p>
+      </div>
+      <div class="card card-white">
+        <div class="big-num" style="font-size:26px;">Контекст VK · 28.05.2026</div>
+        <div class="card-sub">Обновление алгоритмов ВКонтакте</div>
+        <p class="t-mid">Апдейт уже дал начинающим +42% реакций и +54% подписчиков. Но главный барьер новичков — регулярность (Фонд оригинальных авторов VK, май 2026).</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="note-blue">Вывод: эффекты от одного рычага на рынке — единицы процентов относительно, а логи завышают их в ~9 раз. Поэтому модель на логах обязательно калибруем случайным A/B-тестом.</p>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="hypothesis">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 03 · СЦЕНАРИИ -->
+<section id="scenarios">
+  <div class="sec-top">
+    <div class="kicker">03 &nbsp;Сценарии автора</div>
+  </div>
+  <h2 class="title">Четыре сценария автора в сегменте</h2>
+  <p class="subtitle">Причины ухода разные — значит, для каждого сценария своя метрика и свой вес в ML-модели</p>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="sc-head"><div class="sc-num">1</div><h3>Новичок</h3></div>
+      <div><div class="sc-label">Кто</div><div class="sc-val">Сделал первую оригинальную публикацию (профиль с друзьями ≥100 или новое сообщество).</div></div>
+      <div><div class="sc-label">Что происходит</div><div class="sc-val">Самый высокий риск. Главный отвал — в первые 2–4 недели, если пост ушёл в пустоту.</div></div>
+      <div><div class="sc-label">Цель</div><div class="sc-val">Дать быстрый релевантный отклик и довести до 2-й и 3-й публикации.</div></div>
+      <div><div class="sc-label">Метрика</div><div class="sc-val">r₁(28) от 1-й публикации (ранний сигнал: r₁(14))</div></div>
+      <div style="margin-top:auto;"><span class="pill pill-blue">Растим</span></div>
+    </div>
+
+    <div class="card">
+      <div class="sc-head"><div class="sc-num">2</div><h3>Вернувшийся</h3></div>
+      <div><div class="sc-label">Кто</div><div class="sc-val">Был неактивен 4+ недели и снова опубликовал пост или клип.</div></div>
+      <div><div class="sc-label">Что происходит</div><div class="sc-val">Пример: 5 постов полгода назад, сейчас новый. Без отклика быстро уйдёт повторно.</div></div>
+      <div><div class="sc-label">Цель</div><div class="sc-val">Закрепить возвращение. Считаем как новую когорту с даты возврата (иначе тонет в старой).</div></div>
+      <div><div class="sc-label">Метрика</div><div class="sc-val">r₂(28) новой когорты от даты возврата</div></div>
+      <div style="margin-top:auto;"><span class="pill pill-blue">Растим</span></div>
+    </div>
+
+    <div class="card">
+      <div class="sc-head"><div class="sc-num">3</div><h3>Регулярный с риском</h3></div>
+      <div><div class="sc-label">Кто</div><div class="sc-val">Активен, но частота публикаций упала вдвое к своей медиане (наблюдаемое правило, не порог модели).</div></div>
+      <div><div class="sc-label">Что происходит</div><div class="sc-val">Было 3 поста/нед., стало 1,5; реже заходит в статистику — тихий уход через 3–4 недели.</div></div>
+      <div><div class="sc-label">Цель</div><div class="sc-val">Поймать падение заранее и мягко поддержать дистрибуцией и пушами.</div></div>
+      <div><div class="sc-label">Метрика</div><div class="sc-val">r₃(28) от дня падения частоты вдвое к медиане</div></div>
+      <div style="margin-top:auto;"><span class="pill pill-blue">Растим</span></div>
+    </div>
+
+    <div class="card card-white">
+      <div class="sc-head"><div class="sc-num">4</div><h3>Регулярный стабильный</h3></div>
+      <div><div class="sc-label">Кто</div><div class="sc-val">Активен, сигналов отвала нет (высокий retention ~90%, убывающая отдача от лишних показов).</div></div>
+      <div><div class="sc-label">Что происходит</div><div class="sc-val">Инвентарь показов ограничен: перераспределение показов к сц. 1–3 может отнять у него охват.</div></div>
+      <div><div class="sc-label">Цель</div><div class="sc-val">Не навредить. Вес буста = 0, контролируем его retention и частоту как сдерживающие.</div></div>
+      <div><div class="sc-label">Метрика</div><div class="sc-val">r₄(28) ≥ базы и частота публикаций не падает</div></div>
+      <div style="margin-top:auto;"><span class="pill pill-grey">Сдерживаем</span></div>
+    </div>
+  </div>
+
+  <p class="note">Решение по вернувшимся (сц. 2): считаем retention от новой когорты с даты возвращения — в старой когорте автор попадает в W40+ и отдельно не виден.</p>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="scenarios">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 04 · СИСТЕМА МЕТРИК -->
+<section id="metrics">
+  <div class="sec-top">
+    <div class="kicker">04 &nbsp;Метрики · пункт 1 задания</div>
+    <span class="pill pill-grey">Цифры условные</span>
+  </div>
+  <h2 class="title">Одна ключевая метрика и три уровня контроля</h2>
+  <p class="subtitle">Единое определение для всех 4 сценариев: автор удержан, если опубликовал ≥1 оригинальный пост или клип в днях 1–28 после дня входа (день 0 не засчитывается).</p>
+
+  <div class="split-65-35" style="margin-bottom:28px;">
+    <div class="card card-blue">
+      <div class="card-sub" style="color:var(--mint); font-weight:500;">Ключевая метрика · Retention сегмента 100–3 000 за 28 дней</div>
+      <div class="formula">R &nbsp;=&nbsp; w₁ · r₁ &nbsp;+&nbsp; w₂ · r₂ &nbsp;+&nbsp; w₃ · r₃ &nbsp;+&nbsp; w₄ · r₄</div>
+      <p>Где <strong>w</strong> — доля сценария в активной базе на старте (заморожена от эффекта состава), а <strong>r</strong> — его 28-дневный retention. <strong>В A/B:</strong> решение принимаем по ITT r(28) когорты, зафиксированной ДО сплита; устойчивость — дни 50–56.</p>
+    </div>
+    <div class="card">
+      <div style="color:var(--blue); font-size:15px; font-weight:500;">Рядом · мониторинг здоровья базы</div>
+      <h3>Active — активные авторы за 4 недели</h3>
+      <p class="t-mid">Удержанные + новые + вернувшиеся. <strong>R</strong> используем для решений по A/B-тестам, а <strong>Active</strong> — чтобы видеть реальный рост базы авторов целиком.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Сценарий</th>
+          <th style="width:27%">Точка входа (отсчёт дней 1–28)</th>
+          <th style="width:12%">Доля w⁰ (пример)</th>
+          <th style="width:27%">rᵢ(28): сейчас → цель</th>
+          <th style="width:14%">Вклад в R</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="t-bold">1 · Новичок</td>
+          <td class="t-mid">День первой оригинальной публикации</td>
+          <td class="t-bold">15%</td>
+          <td>35% → <strong>50%</strong> (+15 п.п. ML+пуши; до 55% с каб.)</td>
+          <td class="t-blue">+2,25 п.п.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">2 · Вернувшийся</td>
+          <td class="t-mid">Публикация после 4+ недель тишины</td>
+          <td class="t-bold">10%</td>
+          <td>30% → 40% (+10 п.п.)</td>
+          <td class="t-blue">+1,0 п.п.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">3 · Регулярный с риском</td>
+          <td class="t-mid">День, когда частота упала вдвое к своей медиане</td>
+          <td class="t-bold">20%</td>
+          <td>50% → 60% (+10 п.п.)</td>
+          <td class="t-blue">+2,0 п.п.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">4 · Регулярный стабильный</td>
+          <td class="t-mid">Начало периода (сигналов отвала нет)</td>
+          <td class="t-bold">55%</td>
+          <td>90% → ≥90% (не роняем)</td>
+          <td><span class="pill pill-grey">Сдерживающая</span></td>
+        </tr>
+        <tr class="row-total">
+          <td>Итого · Общий R сегмента</td>
+          <td class="t-mid">Единый порог: ≥1 ориг. публикация в отдельный день</td>
+          <td>100%</td>
+          <td>67,8% → 73,0% (+2,25 + 1,0 + 2,0 + 0; с каб. 73,8%)</td>
+          <td class="t-blue" style="font-size:20px;">≈ +5,3 п.п.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Условный пример расчёта: точные доли w⁰, базовые уровни r и длину окна (28 дн. ≈ 85–90% обычных перерывов) калибруем на Фазе 0. Частоту публикаций на автора смотрим диагностически по всем 4 сценариям (цель на неё не ставим).</p>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h3>Прокси-метрики механизма</h3>
+        <span class="pill pill-mint">Видны за 1–2 дня</span>
+      </div>
+      <div class="inner-box">
+        <strong>Охват подписчиков за 48 ч</strong>
+        <p class="t-mid">Доля подписчиков автора, увидевших публикацию. Самый дешёвый рычаг — показ подписчику почти ничего не стоит зрителю.</p>
+      </div>
+      <div class="inner-box">
+        <strong>Доля публикаций без отклика (нулевых) за 48 ч</strong>
+        <p class="t-mid">Снижаем долю постов и клипов, ушедших в пустоту (0 значимых реакций и 0 новых подписчиков за 48 ч) — самая острая метрика механизма, не требует спорить о пороге.</p>
+      </div>
+      <div class="inner-box">
+        <strong>Время до первого отклика (TTFF)</strong>
+        <p class="t-mid">Медианное время от публикации до первых реакций — формирует ощущение «меня видят».</p>
+      </div>
+      <p style="color:var(--blue); font-size:14px; font-weight:500;">r(14) — ранний сигнал в A/B (остановка при провале). Связь прокси с r(28) проверяем экспериментом, не по логам.</p>
+    </div>
+
+    <div class="card card-white">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h3>Сдерживающие (Guardrails)</h3>
+        <span class="pill pill-grey">Не навредить платформе</span>
+      </div>
+      <div class="inner-box">
+        <strong>Зритель (лента)</strong>
+        <p class="t-mid">Время просмотра (Watch Time), досмотры, скрытия «не интересно» и жалобы. Ориентир допуска: YouTube (−0,1% watch time).</p>
+      </div>
+      <div class="inner-box">
+        <strong>Авторы вне фокуса: r₄, частота публикаций и охват &gt;3 000</strong>
+        <p class="t-mid">Следим, чтобы стабильные (сц. 4) не теряли retention (r₄ ≥ базы) и не скатывались по частоте с 8 постов до 1 за 28 дней, а охват авторов &gt;3 000 подп. не падал.</p>
+      </div>
+      <div class="inner-box">
+        <strong>Качество контента и антиспам</strong>
+        <p class="t-mid">Доля спама, перезаливов и скрытий личных профилей (буст чужим — только для открытых страниц). Ранний сигнал накрутки: частота ↑, отклик на пост ↓.</p>
+      </div>
+      <p class="card-sub">Сегмент фиксируем на входе: рост &gt;3 000 подписчиков = успех, не отток; падение &lt;100 не выкидывает автора из расчёта.</p>
+    </div>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="metrics">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 05 · КРИВАЯ И ЦЕЛЬ -->
+<section id="curve">
+  <div class="sec-top">
+    <div class="kicker">05 &nbsp;Диагностика кривой и цель</div>
+    <span class="pill pill-grey">Цифры условные</span>
+  </div>
+  <h2 class="title">Главный обрыв у новичков — в первые 28 дней</h2>
+  <p class="subtitle">Цель ML-программы: +10–15 п.п. на r₁ новичков (35% → 50%), до +20 п.п. с кабинетом — каждый шаг проверяем экспериментом.</p>
+
+  <div class="split-65-35" style="margin-bottom:32px;">
+    <div class="chart-card">
+      <svg viewBox="0 0 1060 470" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Понедельная активность и накопительная r1(28) новичков W1-W12">
+        <!-- Shaded first 28 days zone -->
+        <rect x="64" y="24" width="300" height="360" fill="#F5F5F5"/>
+        <text x="130" y="48" fill="#6D7885" font-size="13" font-weight="500" font-family="Inter, sans-serif">Понедельная активность когорты (% публикующих на неделе N)</text>
+        <text x="720" y="48" fill="#6D7885" font-size="13" font-family="Inter, sans-serif">Плато</text>
+        <!-- Horizontal grid -->
+        <g stroke="#EBECEF" stroke-width="1">
+          <line x1="64" y1="24" x2="964" y2="24"/>
+          <line x1="64" y1="96" x2="964" y2="96"/>
+          <line x1="64" y1="168" x2="964" y2="168"/>
+          <line x1="64" y1="240" x2="964" y2="240"/>
+          <line x1="64" y1="312" x2="964" y2="312"/>
+          <line x1="64" y1="384" x2="964" y2="384" stroke="#D9DBE0"/>
+        </g>
+        <!-- W4 vertical line -->
+        <line x1="364" y1="24" x2="364" y2="384" stroke="#0077FF" stroke-opacity="0.28" stroke-width="1.5"/>
+        <!-- Cumulative r1(28) callout box in open whitespace -->
+        <rect x="404" y="84" width="560" height="84" rx="14" fill="#F2F8FF" stroke="#0077FF" stroke-width="1.5"/>
+        <text x="424" y="110" fill="#0077FF" font-size="13" font-weight="600" font-family="Inter, sans-serif">Накопительная метрика r₁(28) · ≥1 пост в дни 1–28 (объединение W1–W4)</text>
+        <text x="424" y="135" fill="#000000" font-size="15" font-weight="600" font-family="Inter, sans-serif">База ~35% (строго выше W1 = 22%) → 50% (+15 п.п. ML+пуши;</text>
+        <text x="424" y="155" fill="#000000" font-size="15" font-weight="600" font-family="Inter, sans-serif">до 55% с кабинетом)</text>
+        <!-- Y labels -->
+        <g fill="#6D7885" font-size="12" font-family="Inter, sans-serif" text-anchor="end">
+          <text x="52" y="28">100%</text>
+          <text x="52" y="100">80%</text>
+          <text x="52" y="172">60%</text>
+          <text x="52" y="244">40%</text>
+          <text x="52" y="316">20%</text>
+          <text x="52" y="388">0%</text>
+        </g>
+        <!-- X labels -->
+        <g fill="#6D7885" font-size="12" font-family="Inter, sans-serif" text-anchor="middle">
+          <text x="64" y="408">Старт</text>
+          <text x="214" y="408">W2 (14д)</text>
+          <text x="364" y="408" fill="#0077FF" font-weight="600">W4 (28д)</text>
+          <text x="514" y="408">W6</text>
+          <text x="664" y="408">W8</text>
+          <text x="814" y="408">W10</text>
+          <text x="964" y="408">W12</text>
+        </g>
+        <!-- Baseline weekly curve: 100 -> 22 -> 17 -> 14 -> 12 -> 10 -> 9 -> 8 -> 8 -->
+        <polyline points="64,24 139,305 214,323 289,334 364,341 514,348 664,352 814,355 964,355" stroke="#000000" stroke-width="3" fill="none"/>
+        <!-- Target weekly curve: 100 -> 32 -> 26 -> 22 -> 19 -> 16 -> 14 -> 13 -> 13 -->
+        <polyline points="64,24 139,269 214,290 289,305 364,316 514,326 664,334 814,337 964,337" stroke="#0077FF" stroke-width="3" fill="none"/>
+        <!-- Dots -->
+        <circle cx="64" cy="24" r="4" fill="#000"/>
+        <circle cx="214" cy="323" r="3.5" fill="#000"/>
+        <circle cx="364" cy="341" r="5" fill="#000"/>
+        <circle cx="514" cy="348" r="3.5" fill="#000"/>
+        <circle cx="664" cy="352" r="3.5" fill="#000"/>
+        <circle cx="814" cy="355" r="3.5" fill="#000"/>
+        <circle cx="964" cy="355" r="3.5" fill="#000"/>
+
+        <circle cx="64" cy="24" r="4" fill="#0077FF"/>
+        <circle cx="214" cy="290" r="3.5" fill="#0077FF"/>
+        <circle cx="364" cy="316" r="5" fill="#0077FF"/>
+        <circle cx="514" cy="326" r="3.5" fill="#0077FF"/>
+        <circle cx="664" cy="334" r="3.5" fill="#0077FF"/>
+        <circle cx="814" cy="337" r="3.5" fill="#0077FF"/>
+        <circle cx="964" cy="337" r="3.5" fill="#0077FF"/>
+
+        <!-- Callouts at W4 -->
+        <text x="350" y="308" fill="#0077FF" font-size="14" font-weight="600" text-anchor="end" font-family="Inter, sans-serif">19%</text>
+        <text x="350" y="362" fill="#000000" font-size="14" font-weight="600" text-anchor="end" font-family="Inter, sans-serif">12%</text>
+        <line x1="376" y1="316" x2="376" y2="341" stroke="#0077FF" stroke-width="2"/>
+        <text x="384" y="306" fill="#0077FF" font-size="14" font-weight="600" font-family="Inter, sans-serif">+7 п.п. на W4</text>
+
+        <!-- Callout at W12 -->
+        <line x1="974" y1="337" x2="974" y2="355" stroke="#0077FF" stroke-width="2"/>
+        <text x="982" y="344" fill="#0077FF" font-size="13" font-weight="500" font-family="Inter, sans-serif">+5 п.п.</text>
+        <text x="982" y="360" fill="#0077FF" font-size="13" font-weight="500" font-family="Inter, sans-serif">на плато</text>
+
+        <!-- Legend -->
+        <line x1="64" y1="446" x2="88" y2="446" stroke="#000" stroke-width="3"/>
+        <text x="96" y="451" fill="#000" font-size="13" font-family="Inter, sans-serif">Сейчас (условная база)</text>
+        <line x1="286" y1="446" x2="310" y2="446" stroke="#0077FF" stroke-width="3"/>
+        <text x="318" y="451" fill="#000" font-size="13" font-family="Inter, sans-serif">После лесенки рычагов активации</text>
+      </svg>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <h3>Почему такая форма кривой</h3>
+        <ul>
+          <li>Кривая слева — понедельная активность (% публикующих на неделе N): падение со 100% на старте до ~22% на W1 и ~12% на W4.</li>
+          <li>Целевая метрика r₁(28) — накопительная (≥1 пост в дни 1–28, объединение W1–W4): база ~35% (выше W1 = 22%), цель +10–15 п.п. от ML+пушей и до +20 п.п. с кабинетом.</li>
+          <li>К W8–W12 понедельная активность выходит на плато (~8% → ~13%, +5 п.п.): кто привык получать отклик, остаётся надолго.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>На что опираемся по рынку</h3>
+        <ul>
+          <li>Twitch: новички с 1 трансляцией за месяц уходили в 94% случаев, с 3 трансляциями — лишь в 6% (Wehype, 02.11.2026, корреляция).</li>
+          <li>YouTube: 11,2% новых каналов остановились после ≤3 роликов (Tariq, arXiv, 26.09.2026); 83% каналов &lt;1K за год ничего не загрузили (vidIQ, 2026).</li>
+          <li>Публичных кривых retention нет ни у одной платформы — на Фазе 0 снимаем реальную кривую VK.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:20px; margin-bottom:16px;">Как набираем +10–15 п.п. на r₁ (и до +20 п.п. с кабинетом): лесенка рычагов (каждый шаг тестируем отдельно)</h3>
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-sub">Шаг 1 · Дешёвый рычаг</div>
+      <div class="big-num">+3–5 п.п.</div>
+      <strong>Доставка своим подписчикам</strong>
+      <p class="t-mid">Гарантируем охват поста среди друзей и подписчиков за 48 ч — почти нулевая цена для зрителя.</p>
+    </div>
+    <div class="card">
+      <div class="card-sub">Шаг 2 · Холодный старт</div>
+      <div class="big-num">+4–6 п.п.</div>
+      <strong>Стартовые показы + uplift-бюджет</strong>
+      <p class="t-mid">У новичка отклик близок к нулю, поэтому первые 5–10 реакций дают эффект выше среднего по базе.</p>
+    </div>
+    <div class="card">
+      <div class="card-sub">Шаг 3 · Видимость отклика</div>
+      <div class="big-num">+3–5 п.п.</div>
+      <strong>Уведомления и кабинет автора</strong>
+      <p class="t-mid">Пуш о первом отклике и подсказка «на 20% выше нормы — сделайте ещё похожий» замыкают петлю мотивации.</p>
+    </div>
+    <div class="card card-blue">
+      <div class="card-sub" style="color:var(--mint);">Итог по новичкам r₁ (с учётом пересечений)</div>
+      <div class="big-num">+10–15 п.п.</div>
+      <strong>от ML + пушей; до +20 п.п. с кабинетом</strong>
+      <p class="card-sub">Не суммируем линейно: итог меряем через 5% holdout. Вклад r₁ в R: +2,25 п.п. (+3,0 с каб.); вместе со сц. 2–3 общий R ≈ +5,3 п.п. (до +6,0).</p>
+    </div>
+  </div>
+
+  <p class="note">Почему не обещаем +20 п.п. на весь сегмент одним ML: при r₄ = 90% остальным 45% базы нужен рост с 41% до 85,6% (+44,4 п.п., потолок +26,8 п.п.), а даже возврат 100% новичков даст +9,75 п.п. С учётом причинности (Facebook: 0,45 vs 0,05) и барьера регулярности (на Фазе 0 мерим долю ушедших с нормальным откликом) выносим цель на ревью как поэтапную.</p>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="curve">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 06 · РЕШЕНИЕ И КАРТА РЫЧАГОВ -->
+<section id="solution">
+  <div class="sec-top">
+    <div class="kicker">06 &nbsp;Решение и карта рычагов</div>
+  </div>
+  <h2 class="title">Видим пять рычагов — ядро строим вокруг рекомендаций и ML</h2>
+  <p class="subtitle">Широкий взгляд помогает не потерять зависимости, но в первом релизе команда фокусируется на дистрибуции в ленте.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%">Рычаг</th>
+          <th style="width:14%">Роль в кейсе</th>
+          <th style="width:42%">Что именно можно сделать</th>
+          <th style="width:26%">Почему в фокусе / почему вне v1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-accent">
+          <td class="t-bold" style="color:var(--blue)">1. Рекомендации и ML</td>
+          <td><span class="pill pill-blue">Ядро кейса</span></td>
+          <td>Посты: доставка своим подписчикам (дёшево) + мягкий uplift; Клипы: cold-start exploration (90%+ показов не подписчикам). Буст чужим — только для открытых профилей и сообществ.</td>
+          <td class="t-mid">Напрямую создаёт отклик, управляется одной командой, даёт измеримый эффект на всех 4 сценариях.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">2. Кабинет автора</td>
+          <td><span class="pill pill-mint">Усилитель · Фаза 4</span></td>
+          <td>Понятная статистика вместо сухих цифр («на 20% выше вашей нормы, сделайте ещё похожий» — как в Instagram) + пробные публикации только на не подписчиков (снимает страх осуждения знакомых).</td>
+          <td class="t-mid">Подключаем после ML-ядра: усиливает видимость отклика, но сама по себе показов не создаёт.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">3. Коммуникации</td>
+          <td><span class="pill pill-mint">Усилитель · Фаза 1</span></td>
+          <td>Два сценария: (а) пуш новичкам о первых реакциях и подписчиках — замыкает петлю мотивации; (б) возвращающий пуш для сц. 2–3 («подписчики давно не видели постов» / «авторы вашей темы растут»).</td>
+          <td class="t-mid">Критично для тех, кто перестал заходить в приложение (лента до них не дотянется), но требует uplift-отбора.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">4. Интерфейс ленты</td>
+          <td><span class="pill pill-grey">За скоупом v1</span></td>
+          <td>Заметнее кнопка «Подписаться», подсказка зрителю поставить первую реакцию или кнопка «Жду продолжения» под постом (сигнал спроса без каннибализации охватов).</td>
+          <td class="t-mid">Отдельная команда интерфейса ленты — проверим позже, после подтверждения ML-эффекта.</td>
+        </tr>
+        <tr>
+          <td class="t-bold">5. Монетизация</td>
+          <td><span class="pill pill-grey">За скоупом v1</span></td>
+          <td>Два варианта: (а) бонусный бюджет на продвижение (деньги на рекламу) и (б) прямая плата за просмотры / донаты.</td>
+          <td class="t-mid">Новичка со 100 подп. деньги на 1-й неделе не удерживают (пороги VK Видео/Фонда от 1 000+); бонусы требуют отдельной экономики.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="solution">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 07 · ML-МОДЕЛИ -->
+<section id="ml">
+  <div class="sec-top">
+    <div class="kicker">07 &nbsp;ML-модели · пункт 2 задания</div>
+  </div>
+  <h2 class="title">Управляемый контур показов: от простого правила к uplift-модели</h2>
+  <p class="subtitle">Не просто «накручиваем показы всем подряд», а оптимизируем прирост вернувшихся авторов на каждые 1 000 показов — при защите зрителя.</p>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="card">
+      <div><span class="pill pill-white" style="color:var(--mid)">Алгоритм ДО (сейчас)</span></div>
+      <h3>Лента смотрит только глазами зрителя</h3>
+      <p class="t-mid">Пост автора со 100–3 000 подписчиков без истории и лайков почти не получает показов — даже собственным подписчикам. Автор публикует «в пустоту» и бросает.</p>
+      <p class="t-mid">Даже после апдейта VK от 28.05.2026 (+42% реакций у начинающих) общая дистрибуция не различает, кому лишний показ реально изменит решение остаться.</p>
+    </div>
+    <div class="card card-blue">
+      <div><span class="pill pill-dark">Алгоритм ПОСЛЕ (наше решение)</span></div>
+      <h3>Ограниченный бюджет показов + умное распределение (uplift)</h3>
+      <p class="card-sub">Поверх существующего ранжирования выделяем фиксированный бюджет показов (условно 2–5% ленты) и отдаём его тем публикациям, где отклик даст максимальный прирост возвратов r(28).</p>
+      <p class="card-sub">Не ломаем чужую формулу ленты, отсекаем стабильных (сц. 4) и тех, кто вернётся и так, и держим жёсткий лимит на цену для зрителя.</p>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div class="card">
+      <div><span class="pill pill-white">Шаг 1 · Создать отклик (сц. 1–2)</span></div>
+      <h3>Подписчики + стартовый пакет</h3>
+      <p>В постах гарантируем охват своим подписчикам (личные профили — только своим), в клипах и открытых сообществах даём 200–500 стартовых показов незнакомцам + расширение при сильном отклике.</p>
+      <div class="inner-box" style="color:var(--blue); font-weight:500;">Оптимизируем: вероятность качественного отклика (комментарий, сохранение, подписка) на 1 показ + антиспам.</div>
+      <p class="card-sub">Результат: убираем «нулевые публикации» без единой реакции.</p>
+    </div>
+
+    <div class="card">
+      <div><span class="pill pill-white">Шаг 2 · Сделать отклик заметным (все сц.)</span></div>
+      <h3>Умные уведомления (uplift)</h3>
+      <p>Выбираем момент и сигнал: новичкам — пуш сразу после первого комментария/подписчика; сц. 2–3 — возвращающий пуш, если автор перестал открывать VK.</p>
+      <div class="inner-box" style="color:var(--blue); font-weight:500;">Оптимизируем: прирост возвратов r(28) на 1 отправленный пуш (при лимите отключений уведомлений).</div>
+      <p class="card-sub">Работает в паре с Шагом 1: усиливает отклик, но не создаёт его с нуля.</p>
+    </div>
+
+    <div class="card card-blue-border">
+      <div><span class="pill pill-blue">Шаг 3 · Главная модель · макс. Impact</span></div>
+      <h3>Умное распределение бюджета</h3>
+      <p>Двухэтапный uplift (убираем лаг 28 дней): быстрая P(отклик 48ч | показ) × калибруемая по RCT эластичность Δr(28)/Δотклик. Отсекает сц. 4 и тех, кто вернётся сам.</p>
+      <div class="inner-box" style="color:var(--blue); font-weight:500;">Оптимизируем: дополнительно вернувшиеся авторы r(28) на 1 000 показов (при лимите потерь зрителя).</div>
+      <p class="card-sub">Обучаем на случайных бустах (сц. 1–3, убираем 9× bias), офлайн-отбор по Qini/AUUC. Признаки: профиль / креатор / локальный бизнес.</p>
+    </div>
+  </div>
+
+  <div class="card card-white">
+    <div class="split-60-40" style="align-items:center;">
+      <div>
+        <h3 style="margin-bottom:8px;">Не разовая формула, а управляемая «коробка»</h3>
+        <p class="t-mid">Мы не знаем точное устройство ранкера VK — строим модульный контур с настраиваемыми коэффициентами. После пилота можно быстро крутить параметры и переиспользовать «коробку» на другие сегменты авторов (напр., 0–100 или 3К–10К) через отдельные тесты.</p>
+      </div>
+      <div class="grid-3">
+        <div class="inner-box">
+          <strong style="color:var(--blue)">Ручка 1 · Бюджет</strong>
+          <p class="t-mid" style="font-size:13px;">Доля ленты под малых авторов (2–5%) — отдельно для постов и клипов; на Фазе 0 считаем ёмкость показов под число публикаций/день.</p>
+        </div>
+        <div class="inner-box">
+          <strong style="color:var(--blue)">Ручка 2 · Веса сц.</strong>
+          <p class="t-mid" style="font-size:13px;">Приоритет сц. 1–3 (для стабильных сц. 4 — всегда 0).</p>
+        </div>
+        <div class="inner-box">
+          <strong style="color:var(--blue)">Ручка 3 · Курс обмена и лимит</strong>
+          <p class="t-mid" style="font-size:13px;">Пример курса: 200 показов → +3 п.п. к r(28) ⇒ цена 1 автора ≈ 6 700 показов; окупается при &gt;3 постах × 2 500 просмотров за 3–6 мес. Авто-стоп по watch time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="ml">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 08 · ПЛАН ЭКСПЕРИМЕНТОВ -->
+<section id="experiment">
+  <div class="sec-top">
+    <div class="kicker">08 &nbsp;План экспериментов</div>
+  </div>
+  <h2 class="title">Три последовательных A/B-теста слоями + постоянный holdout</h2>
+  <p class="subtitle">Не смешиваем гипотезы и не суммируем эффекты на бумаге: победитель каждого теста становится новой базой, а суммарный эффект показывает 5% holdout.</p>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div class="card">
+      <div><span class="pill pill-white">A/B №1 · Нед. 5–10 (6 нед.)</span></div>
+      <h3>Доставка подписчикам + умные пуши</h3>
+      <div style="color:var(--blue); font-size:13px; font-weight:500;">Зависимость: команда пушей/уведомлений (аудит на Фазе 0)</div>
+      <p><strong>Что тестируем:</strong> гарантированный охват подписчиков + пуш о первом отклике (2×2: контроль / только показы / только пуши / вместе).</p>
+      <p><strong>Что проверяем:</strong> падают ли нулевые посты, растёт ли r(28) при почти нулевой цене для зрителя.</p>
+      <div class="inner-box" style="margin-top:auto;"><span class="t-mid">Победителя выкатываем в прод как новую базу (кроме 5% holdout).</span></div>
+    </div>
+
+    <div class="card">
+      <div><span class="pill pill-white">A/B №2 · Нед. 11–16 (6 нед.)</span></div>
+      <h3>Стартовый пакет + случайная раздача показов</h3>
+      <div style="color:var(--blue); font-size:13px; font-weight:500;">Сц. 1–2 (холодный старт поверх VK 28.05) + сц. 3 (данные для uplift)</div>
+      <p><strong>Что тестируем:</strong> подбор склонных к реакциям зрителей + части авторов сц. 1–3 случайно (монеткой) даём 0 / 200 / 500 показов независимо от качества.</p>
+      <p><strong>Зачем случайная раздача:</strong> в прод не катим — так собираем честные данные без 9× bias по всем 3 целевым сценариям (сц. 1–3) для обучения Uplift.</p>
+      <div class="inner-box" style="margin-top:auto;"><span class="t-mid">Go/No-Go: падают нулевые посты и растёт r(28) без просадки зрителя.</span></div>
+    </div>
+
+    <div class="card card-blue">
+      <div><span class="pill pill-dark">A/B №3 · Нед. 19–24 (6 нед.)</span></div>
+      <h3>Главная Uplift-модель (3 группы)</h3>
+      <div style="color:var(--mint); font-size:13px; font-weight:500;">На равном бюджете поверх A/B №1 (данные A/B №2)</div>
+      <p class="card-sub"><strong>Что тестируем:</strong> 3 группы при одной квоте ленты:<br>• Контроль (текущая база)<br>• Простое правило (всем сц. 1–3 поровну по 200–300 показов)<br>• ML Uplift (умно делит тот же бюджет: кому-то 500, кому-то 50)</p>
+      <p class="card-sub"><strong>Что проверяем:</strong> ML vs Контроль = эффект продукта; ML vs Правило = чистая ценность ML («зачем тратить ресурсы на модель»).</p>
+      <div class="inner-box" style="margin-top:auto;">При победе — раскатка на 100% (кроме 5% holdout) и проверка дней 50–56.</div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card card-white">
+      <h3 style="font-size:17px;">Сплит и SUTVA</h3>
+      <p class="t-mid">Двусторонний budget-split (кластер «автор + квота показов»): изолируем бюджет групп, чтобы тестовый автор не забирал показы контроля, и отдельно мерим цену вытеснения.</p>
+    </div>
+    <div class="card card-white">
+      <h3 style="font-size:17px;">Тайминг (2 + 4 нед.) и мощность</h3>
+      <p class="t-mid">Набор 14 дн. + 28 дн. созревания. Для MDE ~2 п.п. на R нужно ~10–15К авторов/группу; для ML vs Правило (~1 п.п.) и кластеров продлеваем набор до 3–4 нед. + CUPED.</p>
+    </div>
+    <div class="card card-white">
+      <h3 style="font-size:17px;">Holdout (5%) вместо «суммы»</h3>
+      <p class="t-mid">Постоянная 5% группа (вне квоты буста) показывает чистый суммарный эффект слоёв с учётом пересечений и устойчивость в днях 50–56.</p>
+    </div>
+    <div class="card card-white">
+      <h3 style="font-size:17px;">ITT до сплита и стоп-сигнал</h3>
+      <p class="t-mid">Решение по A/B — по ITT r(28) когорты, зафиксированной ДО сплита (снимает survivorship bias в сц. 2–3). Показы ↑, отклик нет → чиним подбор; отклик ↑, R нет → стоп.</p>
+    </div>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="experiment">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- 09 · КОМАНДА, ROADMAP И ЗАПРОС НА РЕВЬЮ -->
+<section id="roadmap">
+  <div class="sec-top">
+    <div class="kicker">09 &nbsp;Команда, roadmap и итог · пункт 3 задания</div>
+  </div>
+  <h2 class="title">Команда 6–8 человек, roadmap на 24 недели и запрос на ревью</h2>
+  <p class="subtitle">Разработка идёт параллельно созреванию A/B, а сами тесты запускаются строго без нахлёста — всё укладывается в 2 квартала (6 месяцев).</p>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="grid-5">
+      <div><strong style="color:var(--blue)">1 · Senior PM</strong><p class="t-mid" style="margin-top:4px;">Метрики, баланс автор/зритель, Go/No-Go</p></div>
+      <div><strong style="color:var(--blue)">2–3 · ML-инженеры</strong><p class="t-mid" style="margin-top:4px;">Холодный старт, uplift бюджета и пушей, «коробка»</p></div>
+      <div><strong style="color:var(--blue)">1–2 · DS / Аналитики</strong><p class="t-mid" style="margin-top:4px;">Когорты, 3-групповой A/B, holdout, guardrails</p></div>
+      <div><strong style="color:var(--blue)">2 · Backend / DE</strong><p class="t-mid" style="margin-top:4px;">События автора, счётчики отклика, сплит</p></div>
+      <div><strong style="color:var(--blue)">Зависимости (смежники)</strong><p class="t-mid" style="margin-top:4px;">Пуши/CRM (Фаза 1), Кабинет (Фаза 4), Антифрод</p></div>
+    </div>
+  </div>
+
+  <div class="gantt">
+    <div class="gantt-top">
+      <strong style="font-size:18px;">Дорожная карта по неделям (Недели 1–24, 2 квартала): разработка параллельно, A/B строго слоями</strong>
+      <div class="gantt-legend">
+        <span><i class="dot" style="background:#111"></i> Разработка / обучение ML</span>
+        <span><i class="dot" style="background:var(--mint)"></i> A/B-тест (6 нед.)</span>
+        <span><i class="dot" style="background:var(--blue)"></i> Раскатка / Go-No-Go</span>
+      </div>
+    </div>
+
+    <div class="gantt-grid">
+      <div></div>
+      <div class="g-wk">W1</div><div class="g-wk">W2</div><div class="g-wk">W3</div><div class="g-wk">W4</div>
+      <div class="g-wk">W5</div><div class="g-wk">W6</div><div class="g-wk">W7</div><div class="g-wk">W8</div>
+      <div class="g-wk">W9</div><div class="g-wk">W10</div><div class="g-wk">W11</div><div class="g-wk">W12</div>
+      <div class="g-wk">W13</div><div class="g-wk">W14</div><div class="g-wk">W15</div><div class="g-wk">W16</div>
+      <div class="g-wk">W17</div><div class="g-wk">W18</div><div class="g-wk">W19</div><div class="g-wk">W20</div>
+      <div class="g-wk">W21</div><div class="g-wk">W22</div><div class="g-wk">W23</div><div class="g-wk">W24</div>
+
+      <!-- Фаза 0 -->
+      <div class="g-lbl"><strong>Фаза 0 · Диагностика и аудит VK</strong><small>Базовые r, w⁰, потолок отклика vs регулярность, ёмкость</small></div>
+      <div class="g-bar g-dev" style="grid-column: 2 / span 2;">Анализ · Go</div>
+
+      <!-- Фаза 1 -->
+      <div class="g-lbl" style="grid-column:1; grid-row:3;"><strong>Фаза 1 · Подписчики + умные пуши</strong><small>Команда пушей/CRM + backend</small></div>
+      <div class="g-bar g-dev" style="grid-column: 4 / span 2; grid-row:3;">Разраб.</div>
+      <div class="g-bar g-ab" style="grid-column: 6 / span 6; grid-row:3;">A/B №1 (2+4 нед.)</div>
+      <div class="g-bar g-prod" style="grid-column: 12 / span 1; grid-row:3;">Прод</div>
+
+      <!-- Фаза 2 -->
+      <div class="g-lbl" style="grid-column:1; grid-row:4;"><strong>Фаза 2 · Стартовый пакет + «коробка»</strong><small>Наши ML-инженеры пилят с W3 параллельно пушам</small></div>
+      <div class="g-bar g-dev" style="grid-column: 4 / span 6; grid-row:4;">Разработка ML + «коробка»</div>
+      <div class="g-bar g-ab" style="grid-column: 12 / span 6; grid-row:4;">A/B №2 · 0/200/500 (сц. 1–3)</div>
+
+      <!-- Фаза 3 -->
+      <div class="g-lbl" style="grid-column:1; grid-row:5;"><strong>Фаза 3 · Главная Uplift-модель (3 группы)</strong><small>Обучение строго после созревания данных A/B №2</small></div>
+      <div class="g-bar g-dev" style="grid-column: 18 / span 2; grid-row:5;">ML + Qini</div>
+      <div class="g-bar g-ab" style="grid-column: 20 / span 6; grid-row:5;">A/B №3 · Контроль / Правило / ML</div>
+
+      <!-- Фаза 4 -->
+      <div class="g-lbl" style="grid-column:1; grid-row:6;"><strong>Фаза 4 · Кабинет автора (смежный усилитель · A/B в Q3)</strong><small>Команда кабинета · A/B 6 нед. в Q3 + holdout (дни 50–56)</small></div>
+      <div class="g-bar g-dev" style="grid-column: 22 / span 4; grid-row:6;">Статистика + пробные посты</div>
+    </div>
+
+    <p class="note">Строго без нахлёстов: пуши и «коробка» идут параллельно с W3; A/B №2 — после A/B №1 (W11); 2 недели на обучение и Qini/AUUC (W17–W18); A/B №3 — W19–W24; раскатка ML и 6-недельный A/B кабинета — старт Q3 (W25+).</p>
+  </div>
+
+  <div class="split-60-40">
+    <div class="card card-blue">
+      <h3 style="color:var(--mint);">Что просим утвердить на этом продакт-ревью</h3>
+      <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:16px;">
+        <li>Утвердить метрику <strong>R (ITT до сплита)</strong> и поэтапную цель ML-программы: <strong>+10–15 п.п. на r₁ (+2,25 в R)</strong> и +10 п.п. на сц. 2–3 → общий R ≈ +5,3 п.п. (до +6,0 с кабинетом в Q3).</li>
+        <li>Выделить команду (6–8 чел.), квоту <strong>2–5% показов ленты</strong> (после расчёта ёмкости на Фазе 0) и слот у команды пушей на Фазы 0–2 с правом остановки на Go/No-Go.</li>
+        <li>Зафиксировать постоянную <strong>5% контрольную группу (holdout)</strong> для честного замера суммарного эффекта и устойчивости (дни 50–56).</li>
+      </ol>
+    </div>
+
+    <div class="card card-white">
+      <h3>Главные риски и как закрываем</h3>
+      <ul class="t-mid">
+        <li><strong>Каннибализация сц. 4 и &gt;3К</strong> → вес сц. 4 = 0 + жёсткий guardrail на охват и частоту.</li>
+        <li><strong>Приватность и спам</strong> → чужим бустим только открытые страницы; антиспам + сигнал «частота ↑ / отклик ↓».</li>
+        <li><strong>Просадка зрителей</strong> → автоматическая ручка-ограничитель по watch time и жалобам.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-foot">
+    <button class="btn" data-thesis="roadmap">Посмотреть тезисы →</button>
+  </div>
+</section>
+
+<!-- Шторка тезисов -->
+<div class="backdrop" data-close></div>
+<aside class="drawer" aria-hidden="true">
+  <div class="drawer-body">
+    <div class="thesis" data-id="title" data-label="Как читать этот материал">
+      <h2>Защита за 15 минут · 10 экранов</h2>
+      <h4>Формат</h4>
+      <p>Все ключевые допущения, расчёты и источники вынесены прямо на экраны — материал самодостаточен при чтении без кандидата. В шторках справа — короткие опорные тезисы и первоисточники.</p>
+      <h4>Карта ответов на пункты задания</h4>
+      <ul>
+        <li><strong>Пункт 1 (Система метрик):</strong> экран 04 + диагностика цели на экране 05.</li>
+        <li><strong>Пункт 2 (Что оптимизирует ML):</strong> экран 07 + контекст рычагов на экране 06.</li>
+        <li><strong>Пункт 3 (Команда и этапность):</strong> экран 09 + дизайн экспериментов на экране 08.</li>
+      </ul>
+    </div>
+
+    <div class="thesis" data-id="frame" data-label="Тезисы к экрану 01 · Рамка">
+      <h2>Рамка задачи и допущения</h2>
+      <h4>Главная мысль</h4>
+      <p>Возвращение автора определяем через ценность контентной дистрибуции: только новая оригинальная публикация поста или клипа (без репостов).</p>
+      <h4>Почему 28 дней</h4>
+      <p>Небольшие авторы публикуют нерегулярно (раз в 10–14 дней). Недельное окно ложно записывает живых авторов в отток, а 3 месяца дают слишком медленный цикл экспериментов. Точную длину окна калибруем на Фазе 0 по распределению перерывов (покрытие ~85–90% регулярных).</p>
+    </div>
+
+    <div class="thesis" data-id="hypothesis" data-label="Тезисы к экрану 02 · Гипотеза">
+      <h2>Отклик удерживает автора</h2>
+      <h4>Главная мысль</h4>
+      <p>Связь «отклик → повторная публикация» подтверждена рандомизированными экспериментами рынка, но наблюдательные оценки по логам завышают эффект примерно в 9 раз (Facebook: 0,45 vs 0,05).</p>
+      <h4>Первоисточники</h4>
+      <ul>
+        <li>Eckles, Kizilcec, Bakshy · Facebook, PNAS 2016</li>
+        <li>Tu et al. · LinkedIn Feedback Shaping, KDD 2019 (arXiv:2106.11312) и блог 2018</li>
+        <li>Hu et al. · Attention as Investment, ICIS 2024 (SSRN 4888995)</li>
+        <li>Snap · Content Exploration Beyond the Feed, 2026 (arXiv:2608.29430)</li>
+        <li>Обновление алгоритмов VK для авторов, 28.05.2026</li>
+      </ul>
+    </div>
+
+    <div class="thesis" data-id="scenarios" data-label="Тезисы к экрану 03 · Сценарии">
+      <h2>Четыре сценария автора</h2>
+      <h4>Почему делим сегмент 100–3К</h4>
+      <p>У новичка, вернувшегося и регулярного автора разные причины ухода и разная чувствительность к отклику. Стабильные (сц. 4) — сдерживающая группа из-за конечного инвентаря показов ленты.</p>
+      <h4>Важно для экспериментов</h4>
+      <p>Сценарий 3 отделяется от 4 наблюдаемым правилом (частота упала вдвое к личной медиане), а не порогом ML-модели — и фиксируется на момент входа в тест, чтобы избежать смещения и возврата к среднему.</p>
+    </div>
+
+    <div class="thesis" data-id="metrics" data-label="Тезисы к экрану 04 · Метрики">
+      <h2>Единая метрика R и защита от ловушек</h2>
+      <h4>Зачем замораживать веса w⁰</h4>
+      <p>Если решение приведёт больше новичков, их доля вырастет, и обычный средний retention упадёт из-за эффекта состава (парадокс Симпсона), хотя продукт стал лучше. Заморозка весов на базовом периоде + мониторинг Active рядом снимают эту ловушку.</p>
+      <h4>Защита от «слишком мягкого порога»</h4>
+      <p>R отвечает на бинарный вопрос «автор жив?», глубину ловит Сценарий 3 и диагностическая частота публикаций по всем 4 сценариям. Устойчивость проверяем в днях 50–56 (2-й месяц).</p>
+    </div>
+
+    <div class="thesis" data-id="curve" data-label="Тезисы к экрану 05 · Кривая и цель">
+      <h2>Честная декомпозиция цели «+20 п.п.»</h2>
+      <h4>Почему не обещаем +20 п.п. на весь сегмент одним ML</h4>
+      <p>При r₄ = 90% остальным 45% базы нужен рост с 41% до 85,6% (потолок +26,8 п.п.), а ни один опубликованный эксперимент рынка не даёт такого прироста одним рычагом. Поэтому выносим цель на ревью как поэтапную (+10–15 п.п. на r₁ от ML+пушей; до +20 п.п. с кабинетом), а на Фазе 0 проверяем долю оттока из-за регулярности vs нехватки отклика.</p>
+    </div>
+
+    <div class="thesis" data-id="solution" data-label="Тезисы к экрану 06 · Решение">
+      <h2>Пять рычагов и фокус на ML</h2>
+      <h4>Почему режем скоуп</h4>
+      <p>Один сеньор-продакт не владеет одновременно лентой, кабинетом, CRM и монетизацией. В ядре v1 — дистрибуция и ML (с разведением механик постов и клипов + защитой приватности личных профилей); пуши и кабинет подключаем как усилители; интерфейс ленты и монетизация — за скоупом v1.</p>
+    </div>
+
+    <div class="thesis" data-id="ml" data-label="Тезисы к экрану 07 · ML-модели">
+      <h2>Управляемая «коробка» вместо зашитой формулы</h2>
+      <h4>Почему бюджет поверх ранжирования + двухэтапный uplift</h4>
+      <p>Модульный контур проще в запуске и защите: не ломает формулу команды ленты, даёт прозрачный курс обмена («вернувшиеся авторы на 1 000 показов» против LTV просмотров) и позволяет переиспользовать контур на другие сегменты. Двухэтапная схема (быстрая P(отклик 48ч) × калибруемая по RCT эластичность Δr(28)) снимает проблему 28-дневного лага обучения.</p>
+    </div>
+
+    <div class="thesis" data-id="experiment" data-label="Тезисы к экрану 08 · Эксперимент">
+      <h2>Раздельные A/B и 3 группы при равном бюджете</h2>
+      <h4>Почему не один общий тест</h4>
+      <p>Слоистый запуск (победитель становится новой базой) + постоянный 5% holdout дают чистый вклад каждого шага и честный суммарный эффект без иллюзии линейного сложения. Двусторонний budget-split и ITT когорты, зафиксированной ДО рандомизации, закрывают SUTVA и survivorship bias в сц. 2–3.</p>
+    </div>
+
+    <div class="thesis" data-id="roadmap" data-label="Тезисы к экрану 09 · Команда и план">
+      <h2>24 недели (2 квартала) и запрос на ревью</h2>
+      <h4>Почему 2 квартала, а не год</h4>
+      <p>Разработка Фазы 2 (стартовый пакет + каркас «коробки») идёт с W3 параллельно разработке пушей (смежники) и созреванию A/B №1. Обучение и офлайн-проверка (Qini/AUUC) Uplift-модели занимают 2 недели (W17–W18) сразу после созревания честных данных A/B №2 по сц. 1–3; раскатка ML и 6-недельный A/B кабинета стартуют в начале Q3 (W25+).</p>
+    </div>
+  </div>
+  <div class="drawer-nav">
+    <button data-step="-1">← <span></span></button>
+    <button data-step="1"><span></span> →</button>
+  </div>
+</aside>
+
+<script>
+  const order = ['title','frame','hypothesis','scenarios','metrics','curve','solution','ml','experiment','roadmap'];
+  const names = {
+    title:'Титул', frame:'Рамка', hypothesis:'Гипотеза', scenarios:'Сценарии',
+    metrics:'Метрики', curve:'Кривая', solution:'Решение', ml:'ML-модели',
+    experiment:'Эксперимент', roadmap:'Команда'
+  };
+  const body = document.body;
+  const drawer = document.querySelector('.drawer');
+  const [prevBtn, nextBtn] = drawer.querySelectorAll('[data-step]');
+  let current = null;
+
+  function open(id) {
+    current = id;
+    drawer.querySelectorAll('.thesis').forEach(t => t.classList.toggle('active', t.dataset.id === id));
+    const active = drawer.querySelector('.thesis.active');
+    if (active && !active.querySelector('.drawer-top')) {
+      active.insertAdjacentHTML('afterbegin',
+        `<div class="drawer-top"><div class="drawer-label">${active.dataset.label}</div><button class="close" data-close aria-label="Закрыть">×</button></div>`);
+    }
+    const i = order.indexOf(id);
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i >= order.length - 1;
+    prevBtn.querySelector('span').textContent = names[order[i - 1]] || '';
+    nextBtn.querySelector('span').textContent = names[order[i + 1]] || '';
+    drawer.querySelector('.drawer-body').scrollTop = 0;
+    body.classList.add('drawer-open');
+    drawer.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    body.classList.remove('drawer-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+  document.querySelectorAll('[data-thesis]').forEach(b => b.addEventListener('click', () => open(b.dataset.thesis)));
+  document.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  [prevBtn, nextBtn].forEach(b => b.addEventListener('click', () => {
+    const next = order[order.indexOf(current) + Number(b.dataset.step)];
+    if (!next) return;
+    document.getElementById(next).scrollIntoView();
+    open(next);
+  }));
+
+  const links = document.querySelectorAll('.nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) links.forEach(l => l.classList.toggle('active', l.hash === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
