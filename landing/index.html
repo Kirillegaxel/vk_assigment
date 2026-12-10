@@ -18,18 +18,21 @@
     --light: #99A2AD;
     --black: #000000;
     --white: #FFFFFF;
-    --pad: clamp(24px, 5vw, 96px);
-    --content: 1240px;
+    --pad: clamp(18px, 2.8vw, 44px);
+    --content: 1340px;
     --side: max(var(--pad), calc((100% - var(--content)) / 2));
-    --header: 80px;
+    --header: 58px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header);
+  }
   body {
     font-family: "VK Sans Display", "VK Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--black);
     background: var(--white);
-    line-height: 1.42;
+    line-height: 1.36;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
@@ -38,35 +41,57 @@
   /* Шапка */
   .header {
     position: fixed; inset: 0 0 auto 0; height: var(--header); z-index: 20;
-    display: flex; align-items: center; gap: 36px;
+    display: flex; align-items: center; gap: 28px;
     padding: 0 var(--side);
     background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .logo {
-    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
     background: var(--blue); color: var(--white);
-    display: grid; place-items: center; font-weight: 600; font-size: 16px; text-decoration: none;
+    display: grid; place-items: center; font-weight: 600; font-size: 14px; text-decoration: none;
   }
-  .nav { display: flex; gap: 22px; flex: 1; overflow-x: auto; scrollbar-width: none; }
-  .nav a { font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--mid); transition: color .15s; }
+  .nav { display: flex; gap: 18px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .nav a { font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--mid); transition: color .15s; }
   .nav a:hover { color: var(--black); }
   .nav a.active { color: var(--blue); }
-  .author { font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .author { font-size: 14px; font-weight: 500; white-space: nowrap; }
 
-  /* Секции */
-  section { padding: 88px var(--side) 96px; border-bottom: 1px solid var(--line); position: relative; }
+  /* Секции (1 экран = 1 слайд на ноутбуке) */
+  section {
+    padding: calc(var(--header) + 14px) var(--side) 18px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
   section:last-of-type { border-bottom: 0; }
-  .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .kicker { color: var(--blue); font-size: 20px; font-weight: 500; }
-  .title { font-size: clamp(38px, 4.8vw, 76px); max-width: 1560px; margin-bottom: 16px; }
-  .subtitle { color: var(--mid); font-size: clamp(18px, 1.5vw, 24px); margin-bottom: 40px; max-width: 1480px; }
-  .note { color: var(--light); font-size: 14px; margin-top: 16px; }
-  .note-blue { color: var(--blue); font-size: 15px; font-weight: 500; margin-top: 20px; }
+  .slide-inner { width: 100%; }
+
+  @media (min-width: 1024px) {
+    html { scroll-snap-type: y proximity; }
+    section {
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+    }
+    section.hero {
+      justify-content: flex-start;
+    }
+  }
+
+  .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .kicker { color: var(--blue); font-size: 13.5px; font-weight: 500; }
+  .title { font-size: clamp(24px, 2.35vw, 36px); max-width: 1280px; margin-bottom: 5px; }
+  .subtitle { color: var(--mid); font-size: clamp(13px, 1.05vw, 15.5px); margin-bottom: 16px; max-width: 1220px; }
+  .note { color: var(--light); font-size: 11.5px; margin-top: 8px; line-height: 1.32; }
+  .note-blue { color: var(--blue); font-size: 13px; font-weight: 500; margin-top: 12px; }
 
   .pill {
-    display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
-    font-size: 13px; font-weight: 500; white-space: nowrap; line-height: 1.2;
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 500; white-space: nowrap; line-height: 1.2;
   }
   .pill-blue { background: var(--blue); color: var(--white); }
   .pill-dark { background: var(--dark-blue); color: var(--mint); }
@@ -76,106 +101,152 @@
 
   /* Титул */
   .hero {
-    min-height: calc(100vh - 0px); padding-top: calc(var(--header) + 64px);
+    min-height: 100dvh;
+    padding-top: calc(var(--header) + clamp(24px, 4.5vh, 56px));
+    padding-bottom: clamp(18px, 3vh, 36px);
     background: var(--blue); color: var(--white); border-bottom: 0; overflow: hidden;
     display: flex; flex-direction: column;
   }
-  .hero .kicker { color: var(--mint); font-size: 20px; margin-bottom: 36px; position: relative; z-index: 1; }
-  .hero h1 { font-size: clamp(48px, 6.2vw, 104px); max-width: 1200px; position: relative; z-index: 1; }
-  .hero .lead { font-size: clamp(22px, 2.2vw, 34px); max-width: 980px; margin-top: 40px; opacity: .95; position: relative; z-index: 1; }
-  .hero .byline { color: var(--mint); font-size: 22px; margin-top: 36px; position: relative; z-index: 1; }
-  .hero .bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 64px; position: relative; z-index: 1; }
-  .hero .scroll { font-size: 18px; font-weight: 500; text-decoration: none; opacity: .9; }
+  .hero .kicker { color: var(--mint); font-size: 16px; margin-bottom: clamp(18px, 3vh, 32px); position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(36px, 4.7vw, 74px); max-width: 1000px; position: relative; z-index: 1; }
+  .hero .lead { font-size: clamp(17px, 1.6vw, 24px); max-width: 820px; margin-top: clamp(16px, 2.5vh, 30px); opacity: .95; position: relative; z-index: 1; line-height: 1.32; }
+  .hero .byline { color: var(--mint); font-size: 18px; margin-top: clamp(18px, 3vh, 32px); position: relative; z-index: 1; }
+  .hero .bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 24px; position: relative; z-index: 1; }
+  .hero .scroll { font-size: 15px; font-weight: 500; text-decoration: none; opacity: .9; }
   .glyph {
-    position: absolute; right: 4vw; top: 120px;
-    font-size: clamp(500px, 52vw, 960px); line-height: .85; font-weight: 600; color: var(--dark-blue);
+    position: absolute; right: 4vw; top: 64px;
+    font-size: clamp(360px, 40vw, 660px); line-height: .85; font-weight: 600; color: var(--dark-blue);
     pointer-events: none; user-select: none;
   }
 
   /* Таблицы */
   .table-wrap { width: 100%; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
   thead th {
-    background: var(--grey); color: var(--mid); font-size: 14px; font-weight: 500;
-    text-align: left; padding: 14px 20px;
+    background: var(--grey); color: var(--mid); font-size: 12px; font-weight: 500;
+    text-align: left; padding: 8px 14px;
   }
-  thead th:first-child { border-radius: 12px 0 0 12px; }
-  thead th:last-child { border-radius: 0 12px 12px 0; }
-  tbody td { padding: 18px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th:first-child { border-radius: 10px 0 0 10px; }
+  thead th:last-child { border-radius: 0 10px 10px 0; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr.row-accent td { background: #F2F8FF; }
   tr.row-total td { background: var(--grey); border-bottom: 0; font-weight: 500; }
-  tr.row-total td:first-child { border-radius: 12px 0 0 12px; }
-  tr.row-total td:last-child { border-radius: 0 12px 12px 0; }
-  .t-bold { font-weight: 500; color: var(--black); font-size: 17px; }
-  .t-mid { color: var(--mid); font-size: 15px; }
-  .t-blue { color: var(--blue); font-weight: 600; font-size: 18px; }
+  tr.row-total td:first-child { border-radius: 10px 0 0 10px; }
+  tr.row-total td:last-child { border-radius: 0 10px 10px 0; }
+  .t-bold { font-weight: 500; color: var(--black); font-size: 13.5px; }
+  .t-mid { color: var(--mid); font-size: 12.5px; }
+  .t-blue { color: var(--blue); font-weight: 600; font-size: 14px; }
 
   /* Сетки и карточки */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-  .split-65-35 { display: grid; grid-template-columns: 1.85fr 1fr; gap: 28px; align-items: start; }
-  .split-60-40 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .split-65-35 { display: grid; grid-template-columns: 1.85fr 1fr; gap: 16px; align-items: start; }
+  .split-60-40 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start; }
 
-  .card { padding: 26px; border-radius: 20px; background: var(--grey); display: flex; flex-direction: column; gap: 12px; }
+  .card { padding: 14px 16px; border-radius: 14px; background: var(--grey); display: flex; flex-direction: column; gap: 7px; }
   .card-white { background: var(--white); border: 1px solid var(--line); }
   .card-blue { background: var(--blue); color: var(--white); }
   .card-blue-border { background: var(--grey); border: 2px solid var(--blue); }
-  .card h3 { font-size: 22px; line-height: 1.2; }
-  .card p, .card li { font-size: 15px; }
-  .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .card-sub { color: var(--mid); font-size: 14px; }
-  .card-blue .card-sub { color: rgba(255,255,255,.88); }
-  .big-num { font-size: 34px; font-weight: 500; line-height: 1.1; color: var(--blue); }
+  .card h3 { font-size: 16px; line-height: 1.18; }
+  .card p, .card li { font-size: 12.5px; line-height: 1.34; }
+  .card ul, .card ol { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .card-sub { color: var(--mid); font-size: 12px; }
+  .card-blue .card-sub { color: rgba(255,255,255,.9); }
+  .big-num { font-size: 22px; font-weight: 600; line-height: 1.1; color: var(--blue); }
   .card-blue .big-num { color: var(--mint); }
   .card-white .big-num { color: var(--black); }
 
-  .inner-box { padding: 16px; border-radius: 12px; background: var(--white); display: flex; flex-direction: column; gap: 6px; }
+  .inner-box { padding: 9px 12px; border-radius: 10px; background: var(--white); display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
   .card-white .inner-box { background: var(--grey); }
   .card-blue .inner-box { background: var(--dark-blue); color: var(--mint); }
 
   /* Петля гипотезы */
-  .loop { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
-  .loop-box { padding: 20px 24px; border-radius: 16px; background: var(--grey); font-size: 18px; font-weight: 500; }
+  .loop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .loop-box { padding: 10px 16px; border-radius: 12px; background: var(--grey); font-size: 14px; font-weight: 500; }
   .loop-box.accent { background: var(--blue); color: var(--white); }
-  .loop-arr { font-size: 22px; color: var(--mid); }
+  .loop-arr { font-size: 16px; color: var(--mid); }
 
   /* Сценарии */
-  .sc-head { display: flex; align-items: center; gap: 12px; }
-  .sc-num { width: 32px; height: 32px; border-radius: 999px; background: var(--blue); color: var(--white); display: grid; place-items: center; font-weight: 500; flex: none; }
+  .sc-head { display: flex; align-items: center; gap: 10px; }
+  .sc-num { width: 26px; height: 26px; border-radius: 999px; background: var(--blue); color: var(--white); display: grid; place-items: center; font-weight: 500; font-size: 13px; flex: none; }
   .card-white .sc-num { background: var(--grey); color: var(--mid); }
-  .sc-label { font-size: 13px; color: var(--mid); margin-bottom: 2px; }
-  .sc-val { font-size: 15px; color: var(--black); }
+  .sc-label { font-size: 11px; color: var(--mid); margin-bottom: 1px; }
+  .sc-val { font-size: 12.5px; color: var(--black); line-height: 1.32; }
 
   /* Формула */
-  .formula { font-size: clamp(22px, 2.2vw, 32px); font-weight: 500; letter-spacing: 0.01em; margin: 6px 0; }
+  .formula { font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; letter-spacing: 0.01em; margin: 2px 0; }
 
   /* График кривой */
-  .chart-card { padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); }
-  .chart-card svg { width: 100%; height: auto; display: block; }
+  .chart-card { padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); }
+  .chart-card svg { width: 100%; max-height: 295px; height: auto; display: block; }
 
   /* Гант */
-  .gantt { padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); margin: 24px 0; overflow-x: auto; }
-  .gantt-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-  .gantt-legend { display: flex; gap: 18px; font-size: 13px; color: var(--mid); }
-  .gantt-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-  .gantt-grid { min-width: 1120px; display: grid; grid-template-columns: 320px repeat(24, 1fr); gap: 8px 3px; align-items: center; }
-  .g-wk { font-size: 11px; color: var(--mid); text-align: center; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .g-lbl { padding: 8px 12px 8px 0; border-bottom: 1px solid #F0F1F4; }
-  .g-lbl strong { display: block; font-size: 14px; font-weight: 500; }
-  .g-lbl small { font-size: 12px; color: var(--mid); }
+  .gantt { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); margin: 10px 0; overflow-x: auto; }
+  .gantt-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .gantt-legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--mid); }
+  .gantt-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .gantt-grid { min-width: 980px; display: grid; grid-template-columns: 290px repeat(24, 1fr); gap: 4px 2px; align-items: center; }
+  .g-wk { font-size: 10px; color: var(--mid); text-align: center; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .g-lbl { padding: 4px 10px 4px 0; border-bottom: 1px solid #F0F1F4; }
+  .g-lbl strong { display: block; font-size: 12px; font-weight: 500; line-height: 1.2; }
+  .g-lbl small { font-size: 10.5px; color: var(--mid); line-height: 1.2; }
   .g-bar {
-    height: 30px; border-radius: 7px; font-size: 11px; font-weight: 500;
-    display: flex; align-items: center; justify-content: center; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    height: 23px; border-radius: 6px; font-size: 10px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .g-dev { background: #111111; color: var(--white); }
   .g-ab { background: var(--mint); color: var(--black); }
   .g-prod { background: var(--blue); color: var(--white); }
 
-  @media (max-width: 1100px) {
+  /* Навигация слайдов (в шапке — никогда не перекрывает контент) */
+  .pager {
+    display: flex; align-items: center; gap: 4px; flex: none;
+    background: var(--grey); border-radius: 999px; padding: 3px 6px;
+    font-size: 12px; color: var(--mid);
+  }
+  .pager button {
+    width: 22px; height: 22px; border-radius: 999px; border: 0;
+    background: var(--white); color: var(--black); cursor: pointer;
+    font: inherit; font-weight: 600; display: grid; place-items: center;
+    transition: background .15s, color .15s;
+  }
+  .pager button:hover:not(:disabled) { background: var(--blue); color: var(--white); }
+  .pager button:disabled { opacity: .35; cursor: default; }
+  .pager span { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+
+  /* Точечная плотность для самых насыщенных слайдов, чтобы на ноутбуке zoom ≈ 1.0 */
+  #metrics .card { padding: 10px 14px; gap: 5px; }
+  #metrics .inner-box { padding: 6px 10px; gap: 2px; }
+  #metrics tbody td { padding: 6px 12px; }
+  #metrics thead th { padding: 6px 12px; }
+  #metrics .subtitle { margin-bottom: 10px; }
+  #metrics .note { margin-top: 6px; }
+
+  #curve .chart-card { padding: 10px 14px; }
+  #curve .chart-card svg { max-height: 255px; }
+  #curve .card { padding: 11px 14px; gap: 5px; }
+  #curve .subtitle { margin-bottom: 10px; }
+
+  #ml .card { padding: 11px 14px; gap: 5px; }
+  #ml .inner-box { padding: 7px 10px; }
+  #ml .subtitle { margin-bottom: 10px; }
+
+  #roadmap .card { padding: 10px 14px; gap: 5px; }
+  #roadmap .gantt { padding: 10px 14px; margin: 8px 0; }
+  #roadmap .gantt-top { margin-bottom: 6px; }
+  #roadmap .g-bar { height: 21px; }
+  #roadmap .g-lbl { padding: 3px 8px 3px 0; }
+  #roadmap .subtitle { margin-bottom: 10px; }
+  #roadmap ol { gap: 5px !important; font-size: 12.5px !important; }
+
+  @media (max-width: 1023px) {
+    section { padding: calc(var(--header) + 28px) var(--side) 40px; }
     .grid-2, .grid-3, .grid-4, .grid-5, .split-65-35, .split-60-40 { grid-template-columns: 1fr; }
+    .pager { display: none; }
   }
 </style>
 </head>
@@ -194,6 +265,7 @@
     <a href="#experiment">Эксперимент</a>
     <a href="#roadmap">Команда и план</a>
   </nav>
+  <div class="pager" aria-label="Навигация по слайдам"><button id="prevSlide" aria-label="Предыдущий экран">↑</button><span id="slideCounter">01 / 10</span><button id="nextSlide" aria-label="Следующий экран">↓</button></div>
   <div class="author">Кирилл Шляхов</div>
 </header>
 
@@ -211,7 +283,8 @@
 
 <!-- 01 · РАМКА -->
 <section id="frame">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">01 &nbsp;Рамка</div>
   </div>
   <h2 class="title">Рамка задачи и допущения</h2>
@@ -279,11 +352,13 @@
       </tbody>
     </table>
   </div>
+</div>
 </section>
 
 <!-- 02 · ГИПОТЕЗА -->
 <section id="hypothesis">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">02 &nbsp;Гипотеза</div>
   </div>
   <h2 class="title">Отклик удерживает автора</h2>
@@ -303,7 +378,7 @@
 
   <div class="split-65-35">
     <div>
-      <h3 style="font-size:20px; margin-bottom:16px;">Эксперименты: доказана причинная связь</h3>
+      <h3 style="font-size:15px; margin-bottom:8px;">Эксперименты: доказана причинная связь</h3>
       <div class="grid-2">
         <div class="card">
           <div class="big-num">+5,87% новых видео</div>
@@ -328,8 +403,8 @@
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:16px;">
-      <h3 style="font-size:20px;">Наблюдения и контекст VK</h3>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <h3 style="font-size:15px;">Наблюдения и контекст VK</h3>
       <div class="card card-white">
         <div class="big-num">40% авторов</div>
         <div class="card-sub">Instagram · пробные ролики (Trial Reels), 2025 · корреляция</div>
@@ -341,7 +416,7 @@
         <p class="t-mid">Публикуют на следующей неделе авторы с 10+ лайками по сравнению с нулём отклика. Смешивает причину и качество автора.</p>
       </div>
       <div class="card card-white">
-        <div class="big-num" style="font-size:26px;">Контекст VK · 28.05.2026</div>
+        <div class="big-num" style="font-size:20px;">Контекст VK · 28.05.2026</div>
         <div class="card-sub">Обновление алгоритмов ВКонтакте</div>
         <p class="t-mid">Апдейт уже дал начинающим +42% реакций и +54% подписчиков. Но главный барьер новичков — регулярность (Фонд оригинальных авторов VK, май 2026).</p>
       </div>
@@ -349,11 +424,13 @@
   </div>
 
   <p class="note-blue">Вывод: эффекты от одного рычага на рынке — единицы процентов относительно, а логи завышают их в ~9 раз. Поэтому модель на логах обязательно калибруем случайным A/B-тестом.</p>
+</div>
 </section>
 
 <!-- 03 · СЦЕНАРИИ -->
 <section id="scenarios">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">03 &nbsp;Сценарии автора</div>
   </div>
   <h2 class="title">Четыре сценария автора в сегменте</h2>
@@ -398,18 +475,20 @@
   </div>
 
   <p class="note">Решение по вернувшимся (сц. 2): считаем retention от новой когорты с даты возвращения — в старой когорте автор попадает в W40+ и отдельно не виден.</p>
+</div>
 </section>
 
 <!-- 04 · СИСТЕМА МЕТРИК -->
 <section id="metrics">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">04 &nbsp;Метрики · пункт 1 задания</div>
     <span class="pill pill-grey">Цифры условные</span>
   </div>
   <h2 class="title">Одна ключевая метрика и три уровня контроля</h2>
   <p class="subtitle">Единое определение для всех 4 сценариев: автор удержан, если опубликовал ≥1 оригинальный пост или клип в днях 1–28 после дня входа (день 0 не засчитывается).</p>
 
-  <div class="split-65-35" style="margin-bottom:28px;">
+  <div class="split-65-35" style="margin-bottom:14px;">
     <div class="card card-blue">
       <div class="card-sub" style="color:var(--mint); font-weight:500;">Ключевая метрика · Retention сегмента 100–3 000 за 28 дней</div>
       <div class="formula">R &nbsp;=&nbsp; w₁ · r₁ &nbsp;+&nbsp; w₂ · r₂ &nbsp;+&nbsp; w₃ · r₃ &nbsp;+&nbsp; w₄ · r₄</div>
@@ -467,14 +546,14 @@
           <td class="t-mid">Единый порог: ≥1 ориг. публикация в отдельный день</td>
           <td>100%</td>
           <td>67,8% → 73,0% (+2,25 + 1,0 + 2,0 + 0; с каб. 73,8%)</td>
-          <td class="t-blue" style="font-size:20px;">≈ +5,3 п.п.</td>
+          <td class="t-blue" style="font-size:15px;">≈ +5,3 п.п.</td>
         </tr>
       </tbody>
     </table>
   </div>
   <p class="note">Условный пример расчёта: точные доли w⁰, базовые уровни r и длину окна (28 дн. ≈ 85–90% обычных перерывов) калибруем на Фазе 0. Частоту публикаций на автора смотрим диагностически по всем 4 сценариям (цель на неё не ставим).</p>
 
-  <div class="grid-2" style="margin-top:28px;">
+  <div class="grid-2" style="margin-top:14px;">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
         <h3>Прокси-метрики механизма</h3>
@@ -515,18 +594,20 @@
       <p class="card-sub">Сегмент фиксируем на входе: рост &gt;3 000 подписчиков = успех, не отток; падение &lt;100 не выкидывает автора из расчёта.</p>
     </div>
   </div>
+</div>
 </section>
 
 <!-- 05 · КРИВАЯ И ЦЕЛЬ -->
 <section id="curve">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">05 &nbsp;Диагностика кривой и цель</div>
     <span class="pill pill-grey">Цифры условные</span>
   </div>
   <h2 class="title">Главный обрыв у новичков — в первые 28 дней</h2>
   <p class="subtitle">Цель ML-программы: +10–15 п.п. на r₁ новичков (35% → 50%), до +20 п.п. с кабинетом — каждый шаг проверяем экспериментом.</p>
 
-  <div class="split-65-35" style="margin-bottom:32px;">
+  <div class="split-65-35" style="margin-bottom:14px;">
     <div class="chart-card">
       <svg viewBox="0 0 1060 470" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Понедельная активность и накопительная r1(28) новичков W1-W12">
         <!-- Shaded first 28 days zone -->
@@ -608,7 +689,7 @@
       </svg>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:18px;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
       <div class="card">
         <h3>Почему такая форма кривой</h3>
         <ul>
@@ -628,7 +709,7 @@
     </div>
   </div>
 
-  <h3 style="font-size:20px; margin-bottom:16px;">Как набираем +10–15 п.п. на r₁ (и до +20 п.п. с кабинетом): лесенка рычагов (каждый шаг тестируем отдельно)</h3>
+  <h3 style="font-size:15px; margin-bottom:8px;">Как набираем +10–15 п.п. на r₁ (и до +20 п.п. с кабинетом): лесенка рычагов (каждый шаг тестируем отдельно)</h3>
   <div class="grid-4">
     <div class="card">
       <div class="card-sub">Шаг 1 · Дешёвый рычаг</div>
@@ -657,11 +738,13 @@
   </div>
 
   <p class="note">Почему не обещаем +20 п.п. на весь сегмент одним ML: при r₄ = 90% остальным 45% базы нужен рост с 41% до 85,6% (+44,4 п.п., потолок +26,8 п.п.), а даже возврат 100% новичков даст +9,75 п.п. С учётом причинности (Facebook: 0,45 vs 0,05) и барьера регулярности (на Фазе 0 мерим долю ушедших с нормальным откликом) выносим цель на ревью как поэтапную.</p>
+</div>
 </section>
 
 <!-- 06 · РЕШЕНИЕ И КАРТА РЫЧАГОВ -->
 <section id="solution">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">06 &nbsp;Решение и карта рычагов</div>
   </div>
   <h2 class="title">Видим пять рычагов — ядро строим вокруг рекомендаций и ML</h2>
@@ -711,17 +794,19 @@
       </tbody>
     </table>
   </div>
+</div>
 </section>
 
 <!-- 07 · ML-МОДЕЛИ -->
 <section id="ml">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">07 &nbsp;ML-модели · пункт 2 задания</div>
   </div>
   <h2 class="title">Управляемый контур показов: от простого правила к uplift-модели</h2>
   <p class="subtitle">Не просто «накручиваем показы всем подряд», а оптимизируем прирост вернувшихся авторов на каждые 1 000 показов — при защите зрителя.</p>
 
-  <div class="grid-2" style="margin-bottom:28px;">
+  <div class="grid-2" style="margin-bottom:14px;">
     <div class="card">
       <div><span class="pill pill-white" style="color:var(--mid)">Алгоритм ДО (сейчас)</span></div>
       <h3>Лента смотрит только глазами зрителя</h3>
@@ -736,7 +821,7 @@
     </div>
   </div>
 
-  <div class="grid-3" style="margin-bottom:28px;">
+  <div class="grid-3" style="margin-bottom:14px;">
     <div class="card">
       <div><span class="pill pill-white">Шаг 1 · Создать отклик (сц. 1–2)</span></div>
       <h3>Подписчики + стартовый пакет</h3>
@@ -763,42 +848,44 @@
   </div>
 
   <div class="card card-white">
-    <div class="split-60-40" style="align-items:center;">
+    <div class="split-60-40" style="grid-template-columns: 0.92fr 1.68fr; align-items:center;">
       <div>
         <h3 style="margin-bottom:8px;">Не разовая формула, а управляемая «коробка»</h3>
         <p class="t-mid">Мы не знаем точное устройство ранкера VK — строим модульный контур с настраиваемыми коэффициентами. После пилота можно быстро крутить параметры и переиспользовать «коробку» на другие сегменты авторов (напр., 0–100 или 3К–10К) через отдельные тесты.</p>
       </div>
       <div class="grid-3">
         <div class="inner-box">
-          <strong style="color:var(--blue)">Ручка 1 · Бюджет</strong>
-          <p class="t-mid" style="font-size:13px;">Доля ленты под малых авторов (2–5%) — отдельно для постов и клипов; на Фазе 0 считаем ёмкость показов под число публикаций/день.</p>
+          <strong style="color:var(--blue)">Ручка 1 · Бюджет показов</strong>
+          <p class="t-mid" style="font-size:12px;">Доля ленты под малых авторов (2–5%) — отдельно для постов и клипов; на Фазе 0 считаем ёмкость показов под число публикаций/день.</p>
         </div>
         <div class="inner-box">
-          <strong style="color:var(--blue)">Ручка 2 · Веса сц.</strong>
-          <p class="t-mid" style="font-size:13px;">Приоритет сц. 1–3 (для стабильных сц. 4 — всегда 0).</p>
+          <strong style="color:var(--blue)">Ручка 2 · Веса сценариев</strong>
+          <p class="t-mid" style="font-size:12px;">Приоритет новичков, вернувшихся и группы риска (для стабильных сц. 4 — всегда 0).</p>
         </div>
         <div class="inner-box">
-          <strong style="color:var(--blue)">Ручка 3 · Курс обмена и лимит</strong>
-          <p class="t-mid" style="font-size:13px;">Пример курса: 200 показов → +3 п.п. к r(28) ⇒ цена 1 автора ≈ 6 700 показов; окупается при &gt;3 постах × 2 500 просмотров за 3–6 мес. Авто-стоп по watch time.</p>
+          <strong style="color:var(--blue)">Ручка 3 · Курс обмена и лимит цены</strong>
+          <p class="t-mid" style="font-size:12px;">Пример курса: 200 показов → +3 п.п. к r(28) ⇒ цена 1 автора ≈ 6 700 показов; окупается при &gt;3 постах × 2 500 просмотров за 3–6 мес. Авто-стоп по watch time.</p>
         </div>
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <!-- 08 · ПЛАН ЭКСПЕРИМЕНТОВ -->
 <section id="experiment">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">08 &nbsp;План экспериментов</div>
   </div>
   <h2 class="title">Три последовательных A/B-теста слоями + постоянный holdout</h2>
   <p class="subtitle">Не смешиваем гипотезы и не суммируем эффекты на бумаге: победитель каждого теста становится новой базой, а суммарный эффект показывает 5% holdout.</p>
 
-  <div class="grid-3" style="margin-bottom:28px;">
+  <div class="grid-3" style="margin-bottom:14px;">
     <div class="card">
       <div><span class="pill pill-white">A/B №1 · Нед. 5–10 (6 нед.)</span></div>
       <h3>Доставка подписчикам + умные пуши</h3>
-      <div style="color:var(--blue); font-size:13px; font-weight:500;">Зависимость: команда пушей/уведомлений (аудит на Фазе 0)</div>
+      <div style="color:var(--blue); font-size:12px; font-weight:500;">Зависимость: команда пушей/уведомлений (аудит на Фазе 0)</div>
       <p><strong>Что тестируем:</strong> гарантированный охват подписчиков + пуш о первом отклике (2×2: контроль / только показы / только пуши / вместе).</p>
       <p><strong>Что проверяем:</strong> падают ли нулевые посты, растёт ли r(28) при почти нулевой цене для зрителя.</p>
       <div class="inner-box" style="margin-top:auto;"><span class="t-mid">Победителя выкатываем в прод как новую базу (кроме 5% holdout).</span></div>
@@ -807,16 +894,16 @@
     <div class="card">
       <div><span class="pill pill-white">A/B №2 · Нед. 11–16 (6 нед.)</span></div>
       <h3>Стартовый пакет + случайная раздача показов</h3>
-      <div style="color:var(--blue); font-size:13px; font-weight:500;">Сц. 1–2 (холодный старт поверх VK 28.05) + сц. 3 (данные для uplift)</div>
+      <div style="color:var(--blue); font-size:12px; font-weight:500;">Сц. 1–2 (холодный старт поверх VK 28.05) + сц. 3 (данные для uplift)</div>
       <p><strong>Что тестируем:</strong> подбор склонных к реакциям зрителей + части авторов сц. 1–3 случайно (монеткой) даём 0 / 200 / 500 показов независимо от качества.</p>
-      <p><strong>Зачем случайная раздача:</strong> в прод не катим — так собираем честные данные без 9× bias по всем 3 целевым сценариям (сц. 1–3) для обучения Uplift.</p>
+      <p><strong>Зачем случайная раздача:</strong> в прод не катим — собираем честные данные без 9× bias по всем 3 целевым сценариям (сц. 1–3) для обучения Uplift.</p>
       <div class="inner-box" style="margin-top:auto;"><span class="t-mid">Go/No-Go: падают нулевые посты и растёт r(28) без просадки зрителя.</span></div>
     </div>
 
     <div class="card card-blue">
       <div><span class="pill pill-dark">A/B №3 · Нед. 19–24 (6 нед.)</span></div>
       <h3>Главная Uplift-модель (3 группы)</h3>
-      <div style="color:var(--mint); font-size:13px; font-weight:500;">На равном бюджете поверх A/B №1 (данные A/B №2)</div>
+      <div style="color:var(--mint); font-size:12px; font-weight:500;">На равном бюджете поверх A/B №1 (данные A/B №2)</div>
       <p class="card-sub"><strong>Что тестируем:</strong> 3 группы при одной квоте ленты:<br>• Контроль (текущая база)<br>• Простое правило (всем сц. 1–3 поровну по 200–300 показов)<br>• ML Uplift (умно делит тот же бюджет: кому-то 500, кому-то 50)</p>
       <p class="card-sub"><strong>Что проверяем:</strong> ML vs Контроль = эффект продукта; ML vs Правило = чистая ценность ML («зачем тратить ресурсы на модель»).</p>
       <div class="inner-box" style="margin-top:auto;">При победе — раскатка на 100% (кроме 5% holdout) и проверка дней 50–56.</div>
@@ -825,33 +912,35 @@
 
   <div class="grid-4">
     <div class="card card-white">
-      <h3 style="font-size:17px;">Сплит и SUTVA</h3>
+      <h3 style="font-size:14px;">Сплит и SUTVA</h3>
       <p class="t-mid">Двусторонний budget-split (кластер «автор + квота показов»): изолируем бюджет групп, чтобы тестовый автор не забирал показы контроля, и отдельно мерим цену вытеснения.</p>
     </div>
     <div class="card card-white">
-      <h3 style="font-size:17px;">Тайминг (2 + 4 нед.) и мощность</h3>
+      <h3 style="font-size:14px;">Тайминг (2 + 4 нед.) и мощность</h3>
       <p class="t-mid">Набор 14 дн. + 28 дн. созревания. Для MDE ~2 п.п. на R нужно ~10–15К авторов/группу; для ML vs Правило (~1 п.п.) и кластеров продлеваем набор до 3–4 нед. + CUPED.</p>
     </div>
     <div class="card card-white">
-      <h3 style="font-size:17px;">Holdout (5%) вместо «суммы»</h3>
+      <h3 style="font-size:14px;">Holdout (5%) вместо «суммы»</h3>
       <p class="t-mid">Постоянная 5% группа (вне квоты буста) показывает чистый суммарный эффект слоёв с учётом пересечений и устойчивость в днях 50–56.</p>
     </div>
     <div class="card card-white">
-      <h3 style="font-size:17px;">ITT до сплита и стоп-сигнал</h3>
+      <h3 style="font-size:14px;">ITT до сплита и стоп-сигнал</h3>
       <p class="t-mid">Решение по A/B — по ITT r(28) когорты, зафиксированной ДО сплита (снимает survivorship bias в сц. 2–3). Показы ↑, отклик нет → чиним подбор; отклик ↑, R нет → стоп.</p>
     </div>
   </div>
+</div>
 </section>
 
 <!-- 09 · КОМАНДА, ROADMAP И ЗАПРОС НА РЕВЬЮ -->
 <section id="roadmap">
-  <div class="sec-top">
+<div class="slide-inner">
+<div class="sec-top">
     <div class="kicker">09 &nbsp;Команда, roadmap и итог · пункт 3 задания</div>
   </div>
   <h2 class="title">Команда 6–8 человек, roadmap на 24 недели и запрос на ревью</h2>
   <p class="subtitle">Разработка идёт параллельно созреванию A/B, а сами тесты запускаются строго без нахлёста — всё укладывается в 2 квартала (6 месяцев).</p>
 
-  <div class="card" style="margin-bottom:24px;">
+  <div class="card" style="margin-bottom:12px;">
     <div class="grid-5">
       <div><strong style="color:var(--blue)">1 · Senior PM</strong><p class="t-mid" style="margin-top:4px;">Метрики, баланс автор/зритель, Go/No-Go</p></div>
       <div><strong style="color:var(--blue)">2–3 · ML-инженеры</strong><p class="t-mid" style="margin-top:4px;">Холодный старт, uplift бюджета и пушей, «коробка»</p></div>
@@ -863,7 +952,7 @@
 
   <div class="gantt">
     <div class="gantt-top">
-      <strong style="font-size:18px;">Дорожная карта по неделям (Недели 1–24, 2 квартала): разработка параллельно, A/B строго слоями</strong>
+      <strong style="font-size:14px;">Дорожная карта по неделям (Недели 1–24, 2 квартала): разработка параллельно, A/B строго слоями</strong>
       <div class="gantt-legend">
         <span><i class="dot" style="background:#111"></i> Разработка / обучение ML</span>
         <span><i class="dot" style="background:var(--mint)"></i> A/B-тест (6 нед.)</span>
@@ -911,7 +1000,7 @@
   <div class="split-60-40">
     <div class="card card-blue">
       <h3 style="color:var(--mint);">Что просим утвердить на этом продакт-ревью</h3>
-      <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:16px;">
+      <ol style="padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
         <li>Утвердить метрику <strong>R (ITT до сплита)</strong> и поэтапную цель ML-программы: <strong>+10–15 п.п. на r₁ (+2,25 в R)</strong> и +10 п.п. на сц. 2–3 → общий R ≈ +5,3 п.п. (до +6,0 с кабинетом в Q3).</li>
         <li>Выделить команду (6–8 чел.), квоту <strong>2–5% показов ленты</strong> (после расчёта ёмкости на Фазе 0) и слот у команды пушей на Фазы 0–2 с правом остановки на Go/No-Go.</li>
         <li>Зафиксировать постоянную <strong>5% контрольную группу (holdout)</strong> для честного замера суммарного эффекта и устойчивости (дни 50–56).</li>
@@ -927,16 +1016,73 @@
       </ul>
     </div>
   </div>
+</div>
 </section>
 
 <script>
+  const sections = Array.from(document.querySelectorAll('section[id]'));
   const links = document.querySelectorAll('.nav a');
+  const counter = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevSlide');
+  const nextBtn = document.getElementById('nextSlide');
+  let activeIdx = 0;
+
+  function setActive(idx) {
+    activeIdx = Math.max(0, Math.min(sections.length - 1, idx));
+    const id = sections[activeIdx].id;
+    links.forEach(l => l.classList.toggle('active', l.hash === '#' + id));
+    counter.textContent = String(activeIdx + 1).padStart(2, '0') + ' / ' + String(sections.length).padStart(2, '0');
+    prevBtn.disabled = activeIdx === 0;
+    nextBtn.disabled = activeIdx === sections.length - 1;
+  }
+
+  function goTo(idx) {
+    const target = Math.max(0, Math.min(sections.length - 1, idx));
+    sections[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) links.forEach(l => l.classList.toggle('active', l.hash === '#' + entry.target.id));
+      if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
     });
-  }, { rootMargin: '-35% 0px -55% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+  }, { threshold: 0.45 });
+  sections.forEach(s => observer.observe(s));
+
+  prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+  nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+
+  document.addEventListener('keydown', e => {
+    if (window.innerWidth < 1024) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+      e.preventDefault(); goTo(activeIdx + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+      e.preventDefault(); goTo(activeIdx - 1);
+    }
+  });
+
+  // Автоматическая подгонка: каждый слайд гарантированно влезает в 1 экран ноутбука без скролла внутри
+  function fitSlides() {
+    const isDesktop = window.innerWidth >= 1024;
+    const headerH = document.querySelector('.header').offsetHeight || 58;
+    const availH = window.innerHeight - headerH - 28;
+    sections.forEach(sec => {
+      const inner = sec.querySelector('.slide-inner');
+      if (!inner) return;
+      inner.style.zoom = '';
+      if (!isDesktop) return;
+      const naturalH = inner.scrollHeight;
+      if (naturalH > availH) {
+        const scale = Math.max(0.65, (availH / naturalH) * 0.98);
+        inner.style.zoom = scale.toFixed(4);
+      }
+    });
+  }
+
+  window.addEventListener('resize', fitSlides);
+  window.addEventListener('load', fitSlides);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
+  fitSlides();
+  setActive(0);
 </script>
 </body>
 </html>
