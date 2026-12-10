@@ -19,6 +19,8 @@
     --black: #000000;
     --white: #FFFFFF;
     --pad: clamp(24px, 5vw, 96px);
+    --content: 1240px;
+    --side: max(var(--pad), calc((100% - var(--content)) / 2));
     --header: 80px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,7 +39,7 @@
   .header {
     position: fixed; inset: 0 0 auto 0; height: var(--header); z-index: 20;
     display: flex; align-items: center; gap: 36px;
-    padding: 0 var(--pad);
+    padding: 0 var(--side);
     background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
@@ -53,7 +55,7 @@
   .author { font-size: 16px; font-weight: 500; white-space: nowrap; }
 
   /* Секции */
-  section { padding: 88px var(--pad) 96px; border-bottom: 1px solid var(--line); position: relative; }
+  section { padding: 88px var(--side) 96px; border-bottom: 1px solid var(--line); position: relative; }
   section:last-of-type { border-bottom: 0; }
   .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
   .kicker { color: var(--blue); font-size: 20px; font-weight: 500; }
@@ -61,7 +63,6 @@
   .subtitle { color: var(--mid); font-size: clamp(18px, 1.5vw, 24px); margin-bottom: 40px; max-width: 1480px; }
   .note { color: var(--light); font-size: 14px; margin-top: 16px; }
   .note-blue { color: var(--blue); font-size: 15px; font-weight: 500; margin-top: 20px; }
-  .sec-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 36px; flex-wrap: wrap; }
 
   .pill {
     display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px;
@@ -72,17 +73,6 @@
   .pill-mint { background: var(--mint); color: var(--black); }
   .pill-grey { background: var(--grey); color: var(--mid); }
   .pill-white { background: var(--white); color: var(--blue); }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    height: 52px; padding: 0 26px; border-radius: 999px; border: 0;
-    background: var(--blue); color: var(--white);
-    font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; margin-left: auto;
-    transition: background .15s;
-  }
-  .btn:hover { background: var(--dark-blue); }
-  .btn-white { background: var(--white); color: var(--blue); margin-left: 0; }
-  .btn-white:hover { background: var(--grey); }
 
   /* Титул */
   .hero {
@@ -184,29 +174,6 @@
   .g-ab { background: var(--mint); color: var(--black); }
   .g-prod { background: var(--blue); color: var(--white); }
 
-  /* Шторка тезисов */
-  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; }
-  .drawer {
-    position: fixed; inset: 0 0 0 auto; width: min(620px, 94vw); background: var(--white); z-index: 40;
-    transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column;
-    box-shadow: -12px 0 40px rgba(0,0,0,.12);
-  }
-  body.drawer-open .backdrop { opacity: 1; pointer-events: auto; }
-  body.drawer-open .drawer { transform: translateX(0); }
-  .drawer-body { padding: 32px; overflow-y: auto; flex: 1; }
-  .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .drawer-label { color: var(--blue); font-size: 14px; font-weight: 500; }
-  .close { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 22px; cursor: pointer; }
-  .thesis { display: none; }
-  .thesis.active { display: block; }
-  .thesis h2 { font-size: 32px; margin-bottom: 20px; }
-  .thesis h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--mid); margin: 20px 0 8px; }
-  .thesis p, .thesis li { font-size: 15px; line-height: 1.5; }
-  .thesis ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .drawer-nav { display: flex; justify-content: space-between; padding: 16px 32px; border-top: 1px solid var(--line); }
-  .drawer-nav button { border: 1px solid var(--line); background: var(--white); padding: 10px 18px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; }
-  .drawer-nav button:disabled { opacity: .35; cursor: default; }
-
   @media (max-width: 1100px) {
     .grid-2, .grid-3, .grid-4, .grid-5, .split-65-35, .split-60-40 { grid-template-columns: 1fr; }
   }
@@ -238,7 +205,6 @@
   <p class="lead">Система метрик, ML-модели, план экспериментов и roadmap для роста retention авторов постов и клипов</p>
   <div class="byline">Кирилл Шляхов · декабрь 2026</div>
   <div class="bottom">
-    <button class="btn btn-white" data-thesis="title">Как читать →</button>
     <a class="scroll" href="#frame">Листайте вниз ↓</a>
   </div>
 </section>
@@ -313,10 +279,6 @@
       </tbody>
     </table>
   </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="frame">Посмотреть тезисы →</button>
-  </div>
 </section>
 
 <!-- 02 · ГИПОТЕЗА -->
@@ -387,10 +349,6 @@
   </div>
 
   <p class="note-blue">Вывод: эффекты от одного рычага на рынке — единицы процентов относительно, а логи завышают их в ~9 раз. Поэтому модель на логах обязательно калибруем случайным A/B-тестом.</p>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="hypothesis">Посмотреть тезисы →</button>
-  </div>
 </section>
 
 <!-- 03 · СЦЕНАРИИ -->
@@ -440,10 +398,6 @@
   </div>
 
   <p class="note">Решение по вернувшимся (сц. 2): считаем retention от новой когорты с даты возвращения — в старой когорте автор попадает в W40+ и отдельно не виден.</p>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="scenarios">Посмотреть тезисы →</button>
-  </div>
 </section>
 
 <!-- 04 · СИСТЕМА МЕТРИК -->
@@ -560,10 +514,6 @@
       </div>
       <p class="card-sub">Сегмент фиксируем на входе: рост &gt;3 000 подписчиков = успех, не отток; падение &lt;100 не выкидывает автора из расчёта.</p>
     </div>
-  </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="metrics">Посмотреть тезисы →</button>
   </div>
 </section>
 
@@ -707,10 +657,6 @@
   </div>
 
   <p class="note">Почему не обещаем +20 п.п. на весь сегмент одним ML: при r₄ = 90% остальным 45% базы нужен рост с 41% до 85,6% (+44,4 п.п., потолок +26,8 п.п.), а даже возврат 100% новичков даст +9,75 п.п. С учётом причинности (Facebook: 0,45 vs 0,05) и барьера регулярности (на Фазе 0 мерим долю ушедших с нормальным откликом) выносим цель на ревью как поэтапную.</p>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="curve">Посмотреть тезисы →</button>
-  </div>
 </section>
 
 <!-- 06 · РЕШЕНИЕ И КАРТА РЫЧАГОВ -->
@@ -764,10 +710,6 @@
         </tr>
       </tbody>
     </table>
-  </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="solution">Посмотреть тезисы →</button>
   </div>
 </section>
 
@@ -842,10 +784,6 @@
       </div>
     </div>
   </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="ml">Посмотреть тезисы →</button>
-  </div>
 </section>
 
 <!-- 08 · ПЛАН ЭКСПЕРИМЕНТОВ -->
@@ -902,10 +840,6 @@
       <h3 style="font-size:17px;">ITT до сплита и стоп-сигнал</h3>
       <p class="t-mid">Решение по A/B — по ITT r(28) когорты, зафиксированной ДО сплита (снимает survivorship bias в сц. 2–3). Показы ↑, отклик нет → чиним подбор; отклик ↑, R нет → стоп.</p>
     </div>
-  </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="experiment">Посмотреть тезисы →</button>
   </div>
 </section>
 
@@ -993,145 +927,9 @@
       </ul>
     </div>
   </div>
-
-  <div class="sec-foot">
-    <button class="btn" data-thesis="roadmap">Посмотреть тезисы →</button>
-  </div>
 </section>
 
-<!-- Шторка тезисов -->
-<div class="backdrop" data-close></div>
-<aside class="drawer" aria-hidden="true">
-  <div class="drawer-body">
-    <div class="thesis" data-id="title" data-label="Как читать этот материал">
-      <h2>Защита за 15 минут · 10 экранов</h2>
-      <h4>Формат</h4>
-      <p>Все ключевые допущения, расчёты и источники вынесены прямо на экраны — материал самодостаточен при чтении без кандидата. В шторках справа — короткие опорные тезисы и первоисточники.</p>
-      <h4>Карта ответов на пункты задания</h4>
-      <ul>
-        <li><strong>Пункт 1 (Система метрик):</strong> экран 04 + диагностика цели на экране 05.</li>
-        <li><strong>Пункт 2 (Что оптимизирует ML):</strong> экран 07 + контекст рычагов на экране 06.</li>
-        <li><strong>Пункт 3 (Команда и этапность):</strong> экран 09 + дизайн экспериментов на экране 08.</li>
-      </ul>
-    </div>
-
-    <div class="thesis" data-id="frame" data-label="Тезисы к экрану 01 · Рамка">
-      <h2>Рамка задачи и допущения</h2>
-      <h4>Главная мысль</h4>
-      <p>Возвращение автора определяем через ценность контентной дистрибуции: только новая оригинальная публикация поста или клипа (без репостов).</p>
-      <h4>Почему 28 дней</h4>
-      <p>Небольшие авторы публикуют нерегулярно (раз в 10–14 дней). Недельное окно ложно записывает живых авторов в отток, а 3 месяца дают слишком медленный цикл экспериментов. Точную длину окна калибруем на Фазе 0 по распределению перерывов (покрытие ~85–90% регулярных).</p>
-    </div>
-
-    <div class="thesis" data-id="hypothesis" data-label="Тезисы к экрану 02 · Гипотеза">
-      <h2>Отклик удерживает автора</h2>
-      <h4>Главная мысль</h4>
-      <p>Связь «отклик → повторная публикация» подтверждена рандомизированными экспериментами рынка, но наблюдательные оценки по логам завышают эффект примерно в 9 раз (Facebook: 0,45 vs 0,05).</p>
-      <h4>Первоисточники</h4>
-      <ul>
-        <li>Eckles, Kizilcec, Bakshy · Facebook, PNAS 2016</li>
-        <li>Tu et al. · LinkedIn Feedback Shaping, KDD 2019 (arXiv:2106.11312) и блог 2018</li>
-        <li>Hu et al. · Attention as Investment, ICIS 2024 (SSRN 4888995)</li>
-        <li>Snap · Content Exploration Beyond the Feed, 2026 (arXiv:2608.29430)</li>
-        <li>Обновление алгоритмов VK для авторов, 28.05.2026</li>
-      </ul>
-    </div>
-
-    <div class="thesis" data-id="scenarios" data-label="Тезисы к экрану 03 · Сценарии">
-      <h2>Четыре сценария автора</h2>
-      <h4>Почему делим сегмент 100–3К</h4>
-      <p>У новичка, вернувшегося и регулярного автора разные причины ухода и разная чувствительность к отклику. Стабильные (сц. 4) — сдерживающая группа из-за конечного инвентаря показов ленты.</p>
-      <h4>Важно для экспериментов</h4>
-      <p>Сценарий 3 отделяется от 4 наблюдаемым правилом (частота упала вдвое к личной медиане), а не порогом ML-модели — и фиксируется на момент входа в тест, чтобы избежать смещения и возврата к среднему.</p>
-    </div>
-
-    <div class="thesis" data-id="metrics" data-label="Тезисы к экрану 04 · Метрики">
-      <h2>Единая метрика R и защита от ловушек</h2>
-      <h4>Зачем замораживать веса w⁰</h4>
-      <p>Если решение приведёт больше новичков, их доля вырастет, и обычный средний retention упадёт из-за эффекта состава (парадокс Симпсона), хотя продукт стал лучше. Заморозка весов на базовом периоде + мониторинг Active рядом снимают эту ловушку.</p>
-      <h4>Защита от «слишком мягкого порога»</h4>
-      <p>R отвечает на бинарный вопрос «автор жив?», глубину ловит Сценарий 3 и диагностическая частота публикаций по всем 4 сценариям. Устойчивость проверяем в днях 50–56 (2-й месяц).</p>
-    </div>
-
-    <div class="thesis" data-id="curve" data-label="Тезисы к экрану 05 · Кривая и цель">
-      <h2>Честная декомпозиция цели «+20 п.п.»</h2>
-      <h4>Почему не обещаем +20 п.п. на весь сегмент одним ML</h4>
-      <p>При r₄ = 90% остальным 45% базы нужен рост с 41% до 85,6% (потолок +26,8 п.п.), а ни один опубликованный эксперимент рынка не даёт такого прироста одним рычагом. Поэтому выносим цель на ревью как поэтапную (+10–15 п.п. на r₁ от ML+пушей; до +20 п.п. с кабинетом), а на Фазе 0 проверяем долю оттока из-за регулярности vs нехватки отклика.</p>
-    </div>
-
-    <div class="thesis" data-id="solution" data-label="Тезисы к экрану 06 · Решение">
-      <h2>Пять рычагов и фокус на ML</h2>
-      <h4>Почему режем скоуп</h4>
-      <p>Один сеньор-продакт не владеет одновременно лентой, кабинетом, CRM и монетизацией. В ядре v1 — дистрибуция и ML (с разведением механик постов и клипов + защитой приватности личных профилей); пуши и кабинет подключаем как усилители; интерфейс ленты и монетизация — за скоупом v1.</p>
-    </div>
-
-    <div class="thesis" data-id="ml" data-label="Тезисы к экрану 07 · ML-модели">
-      <h2>Управляемая «коробка» вместо зашитой формулы</h2>
-      <h4>Почему бюджет поверх ранжирования + двухэтапный uplift</h4>
-      <p>Модульный контур проще в запуске и защите: не ломает формулу команды ленты, даёт прозрачный курс обмена («вернувшиеся авторы на 1 000 показов» против LTV просмотров) и позволяет переиспользовать контур на другие сегменты. Двухэтапная схема (быстрая P(отклик 48ч) × калибруемая по RCT эластичность Δr(28)) снимает проблему 28-дневного лага обучения.</p>
-    </div>
-
-    <div class="thesis" data-id="experiment" data-label="Тезисы к экрану 08 · Эксперимент">
-      <h2>Раздельные A/B и 3 группы при равном бюджете</h2>
-      <h4>Почему не один общий тест</h4>
-      <p>Слоистый запуск (победитель становится новой базой) + постоянный 5% holdout дают чистый вклад каждого шага и честный суммарный эффект без иллюзии линейного сложения. Двусторонний budget-split и ITT когорты, зафиксированной ДО рандомизации, закрывают SUTVA и survivorship bias в сц. 2–3.</p>
-    </div>
-
-    <div class="thesis" data-id="roadmap" data-label="Тезисы к экрану 09 · Команда и план">
-      <h2>24 недели (2 квартала) и запрос на ревью</h2>
-      <h4>Почему 2 квартала, а не год</h4>
-      <p>Разработка Фазы 2 (стартовый пакет + каркас «коробки») идёт с W3 параллельно разработке пушей (смежники) и созреванию A/B №1. Обучение и офлайн-проверка (Qini/AUUC) Uplift-модели занимают 2 недели (W17–W18) сразу после созревания честных данных A/B №2 по сц. 1–3; раскатка ML и 6-недельный A/B кабинета стартуют в начале Q3 (W25+).</p>
-    </div>
-  </div>
-  <div class="drawer-nav">
-    <button data-step="-1">← <span></span></button>
-    <button data-step="1"><span></span> →</button>
-  </div>
-</aside>
-
 <script>
-  const order = ['title','frame','hypothesis','scenarios','metrics','curve','solution','ml','experiment','roadmap'];
-  const names = {
-    title:'Титул', frame:'Рамка', hypothesis:'Гипотеза', scenarios:'Сценарии',
-    metrics:'Метрики', curve:'Кривая', solution:'Решение', ml:'ML-модели',
-    experiment:'Эксперимент', roadmap:'Команда'
-  };
-  const body = document.body;
-  const drawer = document.querySelector('.drawer');
-  const [prevBtn, nextBtn] = drawer.querySelectorAll('[data-step]');
-  let current = null;
-
-  function open(id) {
-    current = id;
-    drawer.querySelectorAll('.thesis').forEach(t => t.classList.toggle('active', t.dataset.id === id));
-    const active = drawer.querySelector('.thesis.active');
-    if (active && !active.querySelector('.drawer-top')) {
-      active.insertAdjacentHTML('afterbegin',
-        `<div class="drawer-top"><div class="drawer-label">${active.dataset.label}</div><button class="close" data-close aria-label="Закрыть">×</button></div>`);
-    }
-    const i = order.indexOf(id);
-    prevBtn.disabled = i <= 0;
-    nextBtn.disabled = i >= order.length - 1;
-    prevBtn.querySelector('span').textContent = names[order[i - 1]] || '';
-    nextBtn.querySelector('span').textContent = names[order[i + 1]] || '';
-    drawer.querySelector('.drawer-body').scrollTop = 0;
-    body.classList.add('drawer-open');
-    drawer.setAttribute('aria-hidden', 'false');
-  }
-  function close() {
-    body.classList.remove('drawer-open');
-    drawer.setAttribute('aria-hidden', 'true');
-  }
-  document.querySelectorAll('[data-thesis]').forEach(b => b.addEventListener('click', () => open(b.dataset.thesis)));
-  document.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  [prevBtn, nextBtn].forEach(b => b.addEventListener('click', () => {
-    const next = order[order.indexOf(current) + Number(b.dataset.step)];
-    if (!next) return;
-    document.getElementById(next).scrollIntoView();
-    open(next);
-  }));
-
   const links = document.querySelectorAll('.nav a');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
